@@ -67,8 +67,10 @@ test('standalone preview closes locally and blocked/local projects cannot launch
   h.find(tree, n => n.type === 'button').props.onClick();
   assert.equal(h.find(h.render(), n => n.type === h.preview), undefined);
   assert.ok(!h.calls.includes('back'));
-  for (const slug of ['elio', 'avenor']) {
+  for (const slug of ['elio']) {
     const blocked = harness(true, slug); const tree = blocked.render(); tree.props.value();
     assert.equal(blocked.find(blocked.render(), n => n.type === blocked.preview), undefined);
   }
 });
+
+test('Avenor launches the same-origin preview inside the existing modal',()=>{const h=harness(true,'avenor');h.render().props.value();assert.ok(h.find(h.render(),n=>n.type===h.preview));});

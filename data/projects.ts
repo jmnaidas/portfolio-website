@@ -2,9 +2,9 @@ export type ProgressState = 'Completed' | 'In progress' | 'Planned' | 'Deferred'
 export type FeatureState = 'Publicly accessible' | 'Implemented locally' | 'In development';
 export type Project = {
   slug: string; title: string; category: string; tagline: string; description: string;
-  overview: string; problem: string; status: string; statusDetail: string; liveUrl?: string;
+  overview: string; problem: string; status: string; statusDetail: string; liveUrl?: string; previewUrl?: string;
   deployment: 'deployed' | 'local';
-  embedding: { state: 'verified' | 'blocked' | 'unavailable'; note: string };
+  embedding: { state: 'verified' | 'configured' | 'blocked' | 'unavailable'; note: string };
   technologyGroups: { label: string; items: string[] }[];
   architecture: { title: string; detail: string }[];
   features: { title: string; detail: string; state: FeatureState }[];
@@ -95,43 +95,44 @@ export const projects: readonly Project[] = [
     repository: { visibility: 'hidden' },
   },
   {
-    slug: 'avenor', title: 'Avenor', category: 'AI / Executive Automation',
+    slug: 'avenor', title: 'Avenor AI', category: 'AI / Executive Automation',
     tagline: 'Executive workflows. Human oversight.',
-    description: 'A local executive workspace for email, read-only Calendar, and scheduled briefings.',
-    overview: 'Avenor combines human-reviewed email workflows, read-only Calendar, and deterministic executive briefings in a local assisted pilot.',
-    problem: 'Email demands attention; useful automation needs clear boundaries and human approval.',
-    status: 'Local development',
-    statusDetail: 'An active local pilot with no public deployment. M3 Calendar and M4 Briefings are accepted locally. Reply sending remains simulated; live briefing email delivery is unverified.',
-    deployment: 'local',
-    embedding: { state: 'unavailable', note: 'A live preview will be available only after a public deployment is authorized.' },
+    description: 'A hosted, read-only executive workspace with synthetic inbox, Calendar, approvals and briefings.',
+    overview: 'Avenor AI brings executive information into one source-attributed workspace. The public demo uses fictional records and simulated AI; operational integrations remain disabled.',
+    problem: 'Executives need actionable context without surrendering control over consequential decisions.',
+    status: 'Public demo',
+    statusDetail: 'Standalone authentication, navigation and readable briefings have hosted acceptance. Portfolio embedding is configured; browser-specific acceptance remains separate.',
+    deployment: 'deployed', liveUrl: 'https://avenor-ai-pink.vercel.app/demo', previewUrl: '/avenor/demo',
+    embedding: { state: 'configured', note: 'Explore the read-only synthetic workspace in this modal. Free hosting may need about a minute to wake. No real AI, Google connections or email sending is enabled.' },
     technologyGroups: [
-      { label: 'Frontend', items: ['Angular 22', 'TypeScript', 'SCSS'] },
-      { label: 'Backend & identity', items: ['ASP.NET Core 10', 'EF Core', 'PostgreSQL', 'ASP.NET Identity', '.NET Worker'] },
-      { label: 'Integrations & quality', items: ['Ollama', 'Gmail / Calendar read-only OAuth', 'SMTP adapter (unverified live)', 'Docker', 'xUnit', 'Vitest', 'Playwright'] },
+      { label: 'Frontend', items: ['Angular 22', 'TypeScript', 'CSS'] },
+      { label: 'Backend & identity', items: ['ASP.NET Core 10', 'EF Core', 'PostgreSQL', 'ASP.NET Identity'] },
+      { label: 'Hosting & verification', items: ['Vercel Hobby', 'Render Free', 'Neon Free', 'Docker', 'xUnit', 'Vitest', 'Playwright'] },
     ],
     architecture: [
-      { title: 'Approval is the authority', detail: 'Versioned human decisions and durable job intent commit together. Organization scoping and CSRF protection apply independently of AI output.' },
-      { title: 'Recover without duplicate dispatch', detail: 'A PostgreSQL-backed worker uses row locking, leases, and fencing tokens. Ambiguous post-dispatch recovery becomes Uncertain instead of silently retrying.' },
-      { title: 'Bounded AI assistance', detail: 'A provider boundary separates local Ollama from deterministic demo responses. Read-only Gmail imports require consent; suggestions need human review. Gemini is not a live integration.' },
-      { title: 'Deterministic briefings', detail: 'Typed snapshots combine authorized source records and human-confirmed information. Durable schedules and revision history support morning/evening briefings without depending on generated AI narratives.' },
+      { title: 'Human decisions remain authoritative', detail: 'Versioned approval records, organization boundaries, secure cookies and antiforgery validation protect the operational workflow. Public demo changes are denied.' },
+      { title: 'Source-attributed briefing snapshots', detail: 'Encrypted immutable revisions preserve source coverage and distinguish confirmed records from unverified interpretations.' },
+      { title: 'Bounded AI assistance', detail: 'Local Ollama supports development evaluation. Public analysis uses deterministic examples; live inference is disabled.' },
+      { title: 'One backend, two presentations', detail: 'Standalone and prefix-aware Angular outputs share the same restricted API. The portfolio proxies a same-origin embedded view without new infrastructure.' },
     ],
     features: [
-      { title: 'Approval Center and simulated dispatch', detail: 'Versioned human decisions, durable jobs, bounded retries, and uncertain-outcome handling. Real replies are not sent.', state: 'Implemented locally' },
-      { title: 'Read-only Gmail and AI review', detail: 'Opt-in imports, retention controls, local inference, and unconfirmed suggestions requiring human review. AI is disabled by default.', state: 'Implemented locally' },
-      { title: 'Read-only Google Calendar', detail: 'Accepted M3 integration supplies calendar context without creating or changing events.', state: 'Implemented locally' },
-      { title: 'Executive briefing snapshots', detail: 'Deterministic morning/evening views, saved history, and new revisions over authorized source information.', state: 'Implemented locally' },
-      { title: 'Scheduled briefings and Preview delivery', detail: 'M4 scheduling and recipient-confirmed local Preview email delivery are accepted. The disabled-by-default SMTP adapter has not been verified live.', state: 'Implemented locally' },
-      { title: 'Quality evaluation workflow', detail: 'Synthetic cases, regression evidence, and proposed semantic scoring with independent-review gates.', state: 'In development' },
+      { title: 'Executive Inbox', detail: 'Fictional emails and prepared analysis illustrate classification, summaries and action suggestions.', state: 'Publicly accessible' },
+      { title: 'Approval Center', detail: 'Inspect human-review states and simulated dispatch records; public mutations are blocked.', state: 'Publicly accessible' },
+      { title: 'Calendar context', detail: 'Synthetic meeting records demonstrate the read-only Calendar experience. No Google connection is used in the public demo.', state: 'Publicly accessible' },
+      { title: 'Morning and evening briefings', detail: 'Read encrypted snapshots and revision history with explicit coverage and source attribution.', state: 'Publicly accessible' },
+      { title: 'Scheduling and Preview delivery', detail: 'Accepted locally; scheduling, background processing and email delivery are disabled on the public host.', state: 'Implemented locally' },
+      { title: 'Quality evaluation', detail: 'Synthetic evaluation and independent-review gates remain active. Live AI quality is not represented by the demo.', state: 'In development' },
     ],
-    milestone: { name: 'M4 · Executive Briefings', state: 'Completed', detail: 'M4A–M4D are closed and accepted for local development: deterministic snapshots, history, scheduling, and implementation plus local Preview delivery verification.', limitation: 'This is local acceptance, not production readiness. Live SMTP/provider delivery and inbox receipt remain unverified; M2 AI quality remains FAIL. Real reply sending and Telegram remain outstanding.' },
+    milestone: { name: 'D1 · Hosted public demo', state: 'In progress', detail: 'Standalone functional acceptance passed. Secure portfolio integration and remaining hosted security/session checks are being finalized. Focused origin, routing, CSRF and demo tests passed locally.', limitation: 'M2 AI quality remains FAIL. No production AI or operational-send readiness is claimed. Session persistence and live SMTP acceptance remain separate, unverified checks.' },
     roadmap: [
-      { title: 'M1 · Secure pilot foundation', state: 'Completed', detail: 'Approval workflow, organization boundaries, and durable simulated jobs.' },
-      { title: 'M2 · Email intelligence quality', state: 'In progress', detail: 'Local AI and Gmail integration exist; reliable extraction and independent evaluation remain gates.' },
-      { title: 'M3 · Read-only Calendar', state: 'Completed', detail: 'Calendar integration accepted for the local pilot.' },
-      { title: 'M4 · Executive Briefings', state: 'Completed', detail: 'In-app snapshots, scheduling, and local Preview delivery; live SMTP acceptance is deferred.' },
-      { title: 'M5/M6 · Actions and Telegram', state: 'Planned', detail: 'Consolidated follow-ups, Telegram, real reply workflows, and production hardening remain future work.' },
+      { title: 'M1 · Secure foundation', state: 'Completed', detail: 'Approval workflow, tenant boundaries and durable simulated jobs.' },
+      { title: 'M2 · Email intelligence quality', state: 'In progress', detail: 'Local implementation exists; extraction quality and independent validation remain gates.' },
+      { title: 'M3/M4 · Calendar and briefings', state: 'Completed', detail: 'Local integration, deterministic snapshots, scheduling and Preview delivery accepted; public presentation is synthetic and read-only.' },
+      { title: 'D1 · Public demo and portfolio', state: 'In progress', detail: 'Vercel, Render and Neon free-tier hosting; same-origin embedding acceptance in progress.' },
+      { title: 'D1H · Scheduled cloud processing', state: 'Deferred', detail: 'Intentionally disabled; no keep-alive service or paid worker.' },
+      { title: 'M5/M6 · Actions and Telegram', state: 'Planned', detail: 'Consolidated follow-ups and messaging after the remaining quality and acceptance gates.' },
     ],
-    ownership: 'My work includes the local application foundation, approval/job architecture, AI provider integration, and evaluation preparation. Independent acceptance and production authorization remain separate responsibilities.',
+    ownership: 'I designed and implemented the application foundation, approval architecture, provider integration, deterministic briefings, secure deployment and evaluation tooling. Hosted demo acceptance is distinct from operational readiness.',
     repository: { visibility: 'hidden' },
   },
 ];
@@ -143,8 +144,9 @@ export function getProject(slug: string): Project | undefined {
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
   kitchain: 'https://kitchain-prod.vercel.app/courts',
+  avenor: '/avenor/demo',
 };
 export function getPreviewUrl(project: Project): string | undefined {
   const approved = previewUrls[project.slug];
-  return project.deployment === 'deployed' && project.embedding.state === 'verified' && approved === project.liveUrl ? approved : undefined;
+  return project.deployment === 'deployed' && (project.embedding.state === 'verified' || project.slug === 'avenor' && project.embedding.state === 'configured') && approved === (project.previewUrl ?? project.liveUrl) ? approved : undefined;
 }

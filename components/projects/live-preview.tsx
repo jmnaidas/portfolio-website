@@ -21,7 +21,7 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
       <button ref={back} type="button" onClick={onReturn}>← Project details</button>
       <div><h2 id="preview-title">{project.title}</h2><span className="project-state">Live application</span></div>
       <button type="button" aria-pressed={expanded} onClick={onExpand}>{expanded ? 'Restore size' : 'Maximize'}</button>
-      <a href={url} target="_blank" rel="noopener noreferrer">Open externally ↗<span className="sr-only"> (opens in a new tab)</span></a>
+      <a href={project.liveUrl ?? url} target="_blank" rel="noopener noreferrer">Open externally ↗<span className="sr-only"> (opens in a new tab)</span></a>
     </div>
     <div className="preview-notice" role="status">
       {!loaded && !delayed ? 'Loading application… ' : null}

@@ -36,7 +36,7 @@ test('public detail views keep deployment and repository boundaries', () => {
     assert.ok(html.includes(project.title));
     assert.ok(!html.includes('github.com'));
     assert.ok(!html.includes('<img'));
-    assert.equal(html.includes('Open externally'), project.slug !== 'avenor');
+    assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
     else assert.ok(html.includes('Local development'));
     assert.ok(html.includes('Implemented features'));
@@ -55,14 +55,15 @@ test('case study model has verified groups, bounded features, statuses and miles
     assert.ok(p.milestone.limitation && p.ownership && p.architecture.length);
     assert.notEqual(p.repository.visibility, 'public');
   }
-  assert.equal(data.getProject('avenor').liveUrl, undefined);
+  assert.equal(data.getProject('avenor').liveUrl, 'https://avenor-ai-pink.vercel.app/demo');
 });
 
 test('iframe allowlist rejects changed URLs, local apps and blocked embedding', () => {
   const kitchain = data.getProject('kitchain');
   assert.equal(data.getPreviewUrl(kitchain), kitchain.liveUrl);
   assert.equal(data.getPreviewUrl(data.getProject('elio')), undefined);
-  assert.equal(data.getPreviewUrl(data.getProject('avenor')), undefined);
+  assert.equal(data.getPreviewUrl(data.getProject('avenor')), '/avenor/demo');
+  assert.equal(data.getPreviewUrl({...data.getProject('avenor'),previewUrl:'/evil'}),undefined);
   for (const liveUrl of ['javascript:alert(1)', 'https://kitchain-prod.vercel.app.evil.test/courts', kitchain.liveUrl + '?next=https://evil.test', '/projects/kitchain']) {
     assert.equal(data.getPreviewUrl({ ...kitchain, liveUrl }), undefined);
   }
