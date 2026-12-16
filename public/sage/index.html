@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Sage · interactive tour</title><link rel="stylesheet" href="demo.css"><script defer src="demo.js"></script></head>
+<body>
+<header><span><b>sage.</b> &nbsp; Synthetic demo · No live AI</span><div><button id="theme">Dark theme</button><button id="reset">Reset</button></div></header>
+<main>
+<section id="start"><button id="buddy"><img alt="" src="sage-buddy.svg" width="104" height="104">Open Sage Buddy</button><h1>Your go-to for knowledge.</h1><p>Explore a sample chat, then trace an answer back to a document.</p></section>
+<section id="app" hidden>
+<nav><strong>sage.</strong><button id="size">Expand to Full</button><button id="collapse">Collapse</button></nav>
+<div class="layout">
+<aside><button id="newchat">＋ New chat</button><button id="library">Knowledge</button><button id="topics">Topics</button></aside>
+<article>
+<div id="chat">
+<h2>Just ask Sage.</h2>
+<label>Mode <select id="mode"><option>General</option><option>Garden club</option></select></label>
+<label>Topic <select id="topic"><option>Everyday</option><option>Planning</option></select></label>
+<p id="hint">Select a sample question.</p>
+<div id="samples"></div>
+<div id="result" role="status"></div>
+<details id="citation" hidden><summary>[1] Open source · Club notes</summary><h3>Club notes · v2 · Page 1</h3><blockquote>Seed exchange begins at 10:30 on Saturday in the glasshouse. Bring a labelled envelope.</blockquote></details>
+</div>
+<div id="manage" hidden><h2>Garden club</h2><p>1 sample document · Ready</p><details><summary>Club notes · v2</summary><p>Seed exchange begins at 10:30 on Saturday in the glasshouse. Bring a labelled envelope.</p></details><button id="ask">Ask this collection</button></div>
+<div id="preferences" hidden><h2>Personalize Planning</h2><p>This sample preference only affects the Planning reply in General chat.</p><label><input type="checkbox" id="short"> Prefer a short checklist</label><button id="use">Use Planning</button></div>
+</article></div></section>
+</main></body></html>

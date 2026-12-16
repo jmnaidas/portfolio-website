@@ -24,6 +24,7 @@ export function ProjectDetail({ project, modal = false }: { project: Project; mo
       <h3 className="project-roadmap-title">Roadmap</h3><ol className="project-roadmap">{project.roadmap.map(item => <li key={item.title}><span className="project-state">{item.state}</span><h3>{item.title}</h3><p>{item.detail}</p></li>)}</ol>
     </section>
     <section className="project-extra"><h2>Engineering contribution</h2><p>{project.ownership}</p></section>
+    {project.slug === 'sage' && <section className="project-extra"><h2>Inside Sage</h2>{project.media?.map(image=><figure key={image.src}><img loading="lazy" style={{maxWidth:"100%",height:"auto"}} src={image.src} alt={image.alt}/><figcaption>{image.alt}</figcaption></figure>)}</section>}
     <nav className="project-related" aria-label="Other independent projects"><span>Continue exploring</span>
       {projects.filter(item => item.slug !== project.slug).map(item =>
         <Link key={item.slug} href={`/projects/${item.slug}`} replace={modal} scroll={!modal}>{item.title} <span aria-hidden="true">↗</span></Link>

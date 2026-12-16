@@ -135,6 +135,38 @@ export const projects: readonly Project[] = [
     ownership: 'I designed and implemented the application foundation, approval architecture, provider integration, deterministic briefings, secure deployment and evaluation tooling. Hosted demo acceptance is distinct from operational readiness.',
     repository: { visibility: 'hidden' },
   },
+  {
+    slug:'sage',title:'Sage',category:'Desktop AI / Personal knowledge',
+    tagline:'Your Personal AI Desktop Companion.',
+    description:'Ask a question from a floating companion, then follow the answer back to the exact document version.',
+    overview:'Sage lives on the Windows desktop. A small companion opens a quick chat or a full workspace without losing the conversation. Local inference keeps questions and documents on the machine and avoids metered AI calls.',
+    problem:'A useful personal assistant needs to distinguish general advice from facts in private documents, even as those documents change.',
+    status:'Local development · Technical preview',
+    statusDetail:'The Windows application runs locally. This interactive tour uses fixed sample replies and contains no private records or hosted AI.',
+    deployment:'local',previewUrl:'/sage/index.html',
+    embedding:{state:'configured',note:'Explore a deterministic, synthetic demonstration. No sign-in or connection to a personal computer is required.'},
+    technologyGroups:[
+      {label:'Desktop',items:['WPF','WebView2','Next.js','TypeScript']},
+      {label:'Services',items:['ASP.NET Core','PostgreSQL','pgvector','Ollama']},
+    ],
+    architecture:[
+      {title:'One desktop session',detail:'WPF manages shortcuts, the tray and monitor placement. Mini and Full share one WebView2 session. Retaining that session improves continuity at a measurable memory cost.'},
+      {title:'A private evidence path',detail:'The API authorizes a single collection. A worker extracts text and embeds passages. A fenced transaction publishes a complete revision while keeping older citations readable.'},
+      {title:'Grounding before fluency',detail:'Exact vector search and identifier matching find passages. The model chooses references and the server verifies each quote. This limits free-form explanation but makes the evidence inspectable.'},
+      {title:'Recovery',detail:'PostgreSQL stores documents alongside metadata and worker leases. Protected backups and deletion replay help prevent removed sources from reappearing.'},
+    ],
+    features:[
+      {title:'Sage Buddy',detail:'Open Mini chat and expand without losing the thread.',state:'Implemented locally'},
+      {title:'Knowledge',detail:'Index notes, text, Markdown, Word and text-based PDFs.',state:'Implemented locally'},
+      {title:'Citations',detail:'Inspect original excerpts, compare versions and see insufficient evidence.',state:'Implemented locally'},
+      {title:'Personalization',detail:'Choose topics and preferences without silently changing retrieval scope.',state:'Implemented locally'},
+    ],
+    milestone:{name:'Private Windows preview',state:'In progress',detail:'The application has passed automated persistence, provider and desktop checks. On a small synthetic workload, all thirteen expected source references were retrieved.',limitation:'Independent multilingual quality, mixed-display behavior and the 300 MiB desktop memory objective remain open.'},
+    roadmap:[{title:'Independent evaluation',state:'Planned',detail:'Assess correctness, grounding, fluency and resource use on representative workloads.'},{title:'Windows distribution',state:'In progress',detail:'Qualify installation, servicing and recovery on clean machines.'}],
+    ownership:'I designed and implemented the local desktop architecture, document pipeline, retrieval boundaries, recovery workflow and deterministic portfolio tour.',
+    repository:{visibility:'hidden'},
+    media:[{src:'/sage/answer.png',alt:'A cited answer from synthetic harvest notes'},{src:'/sage/library.png',alt:'Local Knowledge library'},{src:'/sage/topics.png',alt:'Light theme and topic controls'},{src:'/sage/mini.png',alt:'Sage Mini with a simulated conversation'},{src:'/sage/source.png',alt:'Opening the cited passage in the local desktop workspace'}],
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -145,8 +177,10 @@ export function getProject(slug: string): Project | undefined {
 const previewUrls: Readonly<Record<string, string>> = {
   kitchain: 'https://kitchain-prod.vercel.app/courts',
   avenor: '/avenor/demo',
+  sage: '/sage/index.html',
 };
 export function getPreviewUrl(project: Project): string | undefined {
   const approved = previewUrls[project.slug];
+  if(project.slug === 'sage') return project.deployment === 'local' && !project.liveUrl && project.embedding.state === 'configured' && project.previewUrl === approved ? approved : undefined;
   return project.deployment === 'deployed' && (project.embedding.state === 'verified' || project.slug === 'avenor' && project.embedding.state === 'configured') && approved === (project.previewUrl ?? project.liveUrl) ? approved : undefined;
 }

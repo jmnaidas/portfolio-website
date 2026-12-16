@@ -28,14 +28,14 @@ const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 3);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 4);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
     const html = renderToStaticMarkup(ProjectDetail({ project }));
     assert.ok(html.includes(project.title));
     assert.ok(!html.includes('github.com'));
-    assert.ok(!html.includes('<img'));
+    assert.equal(html.includes('<img'), project.slug === 'sage');
     assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
     else assert.ok(html.includes('Local development'));
@@ -46,7 +46,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
@@ -111,4 +111,9 @@ test('project pages provide distinct canonical metadata and reject unknown slugs
   }
   await assert.rejects(page.generateMetadata({ params: Promise.resolve({ slug: 'unknown' }) }), /not found/);
 });
-
+test('Sage exposes only its separate synthetic tour',()=>{
+  const project=data.getProject('sage');
+  assert.equal(data.getPreviewUrl(project),'/sage/index.html');
+  assert.equal(data.getPreviewUrl({...project,previewUrl:'/other'}),undefined);
+  assert.equal(data.getPreviewUrl({...project,liveUrl:'https://invalid.example'}),undefined);
+});
