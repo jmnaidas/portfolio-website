@@ -15,6 +15,18 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
     const timer = setTimeout(() => setDelayed(true), 15000);
     return () => clearTimeout(timer);
   }, [attempt]);
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (project.slug !== 'sage' || url !== '/sage/index.html') return;
+    const escape = (event: MessageEvent) => {
+      const element = frame.current;
+      if (!element || event.source !== element.contentWindow || event.origin !== 'null' ||
+          event.data !== 'sage-demo:escape' || document.activeElement !== element) return;
+      onReturn();
+    };
+    window.addEventListener('message', escape);
+    return () => window.removeEventListener('message', escape);
+  }, [project.slug, url, onReturn]);
   if (!url) return null;
   return <section className="live-preview" aria-label={`${project.title} live preview`}>
     <div className="preview-controls">
@@ -29,7 +41,7 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
       <span>Use Open externally if needed. To leave the application with the keyboard, Tab to the preview controls.</span>
       {delayed && <button type="button" onClick={() => { setLoaded(false); setDelayed(false); setAttempt(value => value + 1); }}>Reload preview</button>}
     </div>
-    <iframe key={attempt} src={url} title={`${project.title} interactive application`}
+    <iframe ref={frame} key={attempt} src={url} title={`${project.title} interactive application`}
       sandbox={project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
       allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'"
       onLoad={() => setLoaded(true)} onError={() => setDelayed(true)} />

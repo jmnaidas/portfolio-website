@@ -34,7 +34,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
     const html = renderToStaticMarkup(ProjectDetail({ project }));
     assert.ok(html.includes(project.title));
-    assert.ok(!html.includes('github.com'));
+    assert.equal(html.includes('github.com'), project.slug === 'sage');
     assert.equal(html.includes('<img'), project.slug === 'sage');
     assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
@@ -53,7 +53,7 @@ test('case study model has verified groups, bounded features, statuses and miles
     for (const group of p.technologyGroups) assert.ok(group.label && group.items.length > 0);
     for (const item of [p.milestone, ...p.roadmap]) assert.ok(['Completed', 'In progress', 'Planned', 'Deferred'].includes(item.state));
     assert.ok(p.milestone.limitation && p.ownership && p.architecture.length);
-    assert.notEqual(p.repository.visibility, 'public');
+    assert.equal(p.repository.visibility === 'public', p.slug === 'sage');
   }
   assert.equal(data.getProject('avenor').liveUrl, 'https://avenor-ai-pink.vercel.app/demo');
 });

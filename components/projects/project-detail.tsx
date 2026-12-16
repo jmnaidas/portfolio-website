@@ -13,6 +13,8 @@ export function ProjectDetail({ project, modal = false }: { project: Project; mo
     </div>
     <section className="project-development"><h2><span className="status-dot" />{project.status}</h2><p>{project.statusDetail}</p></section>
     <ProjectActions project={project} />
+    {project.repository.visibility === 'public' && project.repository.url &&
+      <a className="button" href={project.repository.url} target="_blank" rel="noopener noreferrer">Public repository on GitHub ↗</a>}
     <section className="project-extra"><p className="eyebrow">01 / ENGINEERING</p><h2>Technology stack</h2>
       <div className="project-stack">{project.technologyGroups.map(group => <div key={group.label}><h3>{group.label}</h3><div className="tags">{group.items.map(item => <span key={item}>{item}</span>)}</div></div>)}</div>
     </section>

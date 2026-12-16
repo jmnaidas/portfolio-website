@@ -142,7 +142,7 @@ export const projects: readonly Project[] = [
     overview:'Sage lives on the Windows desktop. A small companion opens a quick chat or a full workspace without losing the conversation. Local inference keeps questions and documents on the machine and avoids metered AI calls.',
     problem:'A useful personal assistant needs to distinguish general advice from facts in private documents, even as those documents change.',
     status:'Local development · Technical preview',
-    statusDetail:'The Windows application runs locally. This interactive tour uses fixed sample replies and contains no private records or hosted AI.',
+    statusDetail:'Sage 0.9.0 is in maintenance as a personal technical preview. Its unsigned per-user Windows package checks local dependencies and preserves storage on uninstall. Production qualification remains open. This interactive tour uses fixed sample replies and contains no private records or hosted AI.',
     deployment:'local',previewUrl:'/sage/index.html',
     embedding:{state:'configured',note:'Explore a deterministic, synthetic demonstration. No sign-in or connection to a personal computer is required.'},
     technologyGroups:[
@@ -161,10 +161,10 @@ export const projects: readonly Project[] = [
       {title:'Citations',detail:'Inspect original excerpts, compare versions and see insufficient evidence.',state:'Implemented locally'},
       {title:'Personalization',detail:'Choose topics and preferences without silently changing retrieval scope.',state:'Implemented locally'},
     ],
-    milestone:{name:'Private Windows preview',state:'In progress',detail:'The application has passed automated persistence, provider and desktop checks. On a small synthetic workload, all thirteen expected source references were retrieved.',limitation:'Independent multilingual quality, mixed-display behavior and the 300 MiB desktop memory objective remain open.'},
+    milestone:{name:'Private Windows preview',state:'Completed',detail:'The application has passed automated persistence, provider and desktop checks. On a small synthetic workload, all thirteen expected source references were retrieved.',limitation:'Independent multilingual quality, mixed-display behavior and the 300 MiB desktop memory objective remain open.'},
     roadmap:[{title:'Independent evaluation',state:'Planned',detail:'Assess correctness, grounding, fluency and resource use on representative workloads.'},{title:'Windows distribution',state:'In progress',detail:'Qualify installation, servicing and recovery on clean machines.'}],
     ownership:'I designed and implemented the local desktop architecture, document pipeline, retrieval boundaries, recovery workflow and deterministic portfolio tour.',
-    repository:{visibility:'hidden'},
+    repository:{visibility:'public',url:'https://github.com/jmnaidas/sage-chatbot'},
     media:[{src:'/sage/answer.png',alt:'A cited answer from synthetic harvest notes'},{src:'/sage/library.png',alt:'Local Knowledge library'},{src:'/sage/topics.png',alt:'Light theme and topic controls'},{src:'/sage/mini.png',alt:'Sage Mini with a simulated conversation'},{src:'/sage/source.png',alt:'Opening the cited passage in the local desktop workspace'}],
   },
 ];

@@ -36,3 +36,9 @@ el('reset').onclick=()=>{el('mode').selectedIndex=el('topic').selectedIndex=0;el
  if(el('app').classList.contains('full'))el('size').click();
  refresh();el('collapse').click()};
 refresh();
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.repeat && window.parent !== window) {
+    event.preventDefault();
+    window.parent.postMessage('sage-demo:escape', new URL(window.location.href).origin);
+  }
+});
