@@ -142,7 +142,7 @@ export const projects: readonly Project[] = [
     overview:'Sage lives on the Windows desktop. A small companion opens a quick chat or a full workspace without losing the conversation. Local inference keeps questions and documents on the machine and avoids metered AI calls.',
     problem:'A useful personal assistant needs to distinguish general advice from facts in private documents, even as those documents change.',
     status:'Local development · Technical preview',
-    statusDetail:'Sage 0.9.0 is in maintenance as a personal technical preview. Its unsigned per-user Windows package checks local dependencies and preserves storage on uninstall. Production qualification remains open. This interactive tour uses fixed sample replies and contains no private records or hosted AI.',
+    statusDetail:'The owner installed Sage 0.9.0 on Windows and accepted the personal technical preview after seven usability checks. Sage is now in maintenance. Its unsigned per-user Windows package checks local dependencies and preserves storage on uninstall. AI quality and security still need independent production qualification. This interactive tour uses fixed sample replies and contains no private records or hosted AI.',
     deployment:'local',previewUrl:'/sage/index.html',
     embedding:{state:'configured',note:'Explore a deterministic, synthetic demonstration. No sign-in or connection to a personal computer is required.'},
     technologyGroups:[
