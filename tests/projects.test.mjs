@@ -28,7 +28,7 @@ const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 7);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 8);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
@@ -46,7 +46,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'pulseops']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
@@ -140,4 +140,15 @@ test('TripWeave only frames the isolated production demo', () => {
   const p = data.getProject('tripweave');
   assert.equal(data.getPreviewUrl(p), 'https://tripweave-app-ai.vercel.app/');
   assert.equal(data.getPreviewUrl({...p, liveUrl:'https://example.org'}), undefined);
+});
+
+test('IT Rush uses the exact game origin without form or popup privileges', () => {
+  const p = data.getProject('itrush');
+  assert.equal(data.getPreviewUrl(p), 'https://itrush-game-web.vercel.app/');
+  assert.equal(data.getPreviewUrl({...p,liveUrl:p.liveUrl+'other'}), undefined);
+  assert.equal(data.getPreviewUrl({...p,previewUrl:'https://example.org'}), undefined);
+  const { LivePreview } = load('../components/projects/live-preview.tsx', { '@/data/projects': data });
+  const html = renderToStaticMarkup(React.createElement(LivePreview, { project:p }));
+  assert.ok(html.includes('sandbox="allow-scripts allow-same-origin"') && html.includes(p.liveUrl));
+  assert.doesNotMatch(html,/allow-popups|allow-forms|allow-top-navigation/);
 });

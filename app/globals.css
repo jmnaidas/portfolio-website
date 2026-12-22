@@ -380,3 +380,18 @@ h3{font-size:1.45rem;letter-spacing:-.035em;line-height:1.3}
 .preview-notice button{margin-left:12px;min-height:32px}
 .live-preview iframe{display:block;width:100%;min-height:0;flex:1;border:0;background:#fff}
 @media(max-width:767px){.project-stack{grid-template-columns:1fr}.project-dialog-preview{width:100%;height:100dvh;max-height:100dvh;border:0}.preview-controls{padding:8px 12px;gap:8px}.preview-controls>div{order:-1;width:100%;display:flex;align-items:center;gap:12px}.preview-controls button,.preview-controls a{padding:8px;font-size:.7rem}.preview-notice{padding:8px 12px}.project-extra{margin-top:30px}.project-features li>div{gap:2px}.project-features h3{margin-bottom:4px}}
+
+#project-itrush .project-index {position:relative}
+.rush-art {position:absolute;right:0;top:-10px;width:88px;aspect-ratio:16/9;border-radius:6px;background:url('/itrush.png') center/cover}
+.rush-preview {overflow:auto;background:var(--surface)}
+.rush-preview iframe {background:#091b2b;min-height:min(56.25vw,65dvh)}
+@media(max-width:767px){
+  .rush-preview .preview-controls {gap:5px;justify-content:space-between}
+  .rush-preview .preview-controls button,.rush-preview .preview-controls a {padding:6px}
+  .rush-preview iframe {flex:1;min-height:min(480px,70dvh)}
+}
+@media(orientation:landscape) and (max-height:560px){
+  .rush-preview .preview-notice,.rush-preview .preview-controls>div {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;padding:0}
+  .rush-preview .preview-controls {justify-content:center;padding:2px}
+  .rush-preview iframe {min-height:calc(100dvh - 125px)}
+}

@@ -11,7 +11,7 @@ export function ProjectActions({ project }: { project: Project }) {
   const launch = useContext(PreviewContext);
   const url = getPreviewUrl(project);
   return <div className="project-actions">
-    <div>{url && launch && <button id={`preview-launch-${project.slug}`} className="button primary" type="button" onClick={launch}>{project.slug === 'frameon' ? 'Launch interactive simulation' : project.slug === 'sage' ? 'Launch interactive demo' : 'Launch live preview'} <span aria-hidden="true">↗</span></button>}
+    <div>{url && launch && <button id={`preview-launch-${project.slug}`} className="button primary" type="button" onClick={launch}>{project.slug === 'itrush' ? 'Play IT Rush' : project.slug === 'frameon' ? 'Launch interactive simulation' : project.slug === 'sage' ? 'Launch interactive demo' : 'Launch live preview'} <span aria-hidden="true">↗</span></button>}
       {project.liveUrl && <a className="button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open externally <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
     </div><p className="project-note">{project.embedding.note}</p>
   </div>;

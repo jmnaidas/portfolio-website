@@ -240,6 +240,38 @@ export const projects: readonly Project[] = [
     repository: { visibility: 'private' },
   },
   {
+    slug: 'itrush', title: 'IT Rush', category: 'Game development / Interactive simulation',
+    tagline: 'Every ticket counts. Every second matters.',
+    description: 'Run a busy helpdesk. Plan repairs, keep employees happy and upgrade your crew across three workplaces.',
+    overview: 'Take a ticket, visit the right workstation and return the fix before patience runs out. Queue another repair while a software update finishes.',
+    problem: 'When three people need help at once, the nearest job may cost someone else their deadline. Can you find a better route?',
+    status: 'Playable beta · v0.2', statusDetail: 'Play the browser edition here or explore how the Windows edition works below. All incidents and employees are fictional.',
+    deployment: 'deployed', liveUrl: 'https://itrush-game-web.vercel.app/',
+    embedding: { state: 'verified', note: 'Progress stays in this browser when storage is available. For a larger view, rotate your device or open the game separately.' },
+    technologyGroups: [
+      { label: 'Windows', items: ['Godot Engine', 'C#', '.NET'] },
+      { label: 'Browser', items: ['HTML5 Canvas', 'JavaScript', 'Web Audio API'] },
+      { label: 'Delivery', items: ['Local persistence', 'GitHub', 'Vercel'] },
+    ],
+    architecture: [
+      { title: 'One campaign, two editions', detail: 'The Windows game runs deterministic C# rules in Godot. The Canvas edition shares level definitions, station layouts and original artwork.' },
+      { title: 'Local saves', detail: 'Each edition saves progress independently. Neither requires an account or a backend.' },
+    ],
+    features: [
+      { title: 'Career', detail: 'Clear 18 shifts across a small office, corporate headquarters and a software studio.', state: 'Publicly accessible' },
+      { title: 'Ticket triage', detail: 'Queue and cancel trips across eight ticket categories. Watch patience and collect parts for multi-step repairs.', state: 'Publicly accessible' },
+      { title: 'Upgrades', detail: 'Spend credits on equipment, faster processing or a parts runner to automate supply trips.', state: 'Publicly accessible' },
+      { title: 'Endless Shift', detail: 'Handle rising demand until three missed tickets end the run. Try to beat your local record.', state: 'Publicly accessible' },
+    ],
+    milestone: { name: 'Playable portfolio beta', state: 'Completed', detail: 'The browser campaign is live. The Windows edition is packaged for private testing.', limitation: 'Device testing and player feedback are ongoing.' },
+    roadmap: [
+      { title: 'More workplaces', state: 'Planned', detail: 'Add new incidents, employee behaviors and animations.' },
+      { title: 'Mobile and accessibility', state: 'Planned', detail: 'Refine touch controls, text scaling and keyboard feedback.' },
+    ],
+    ownership: 'I designed the ticket workflows, built both game editions and tested campaign balance with automated player strategies.',
+    repository: { visibility: 'private' },
+  },
+  {
     slug: 'pulseops', title: 'PulseOps', category: 'Engineering operations',
     tagline: 'Every project. Every signal. One platform.',
     description: 'Investigate a slow checkout, trace a failed job and decide whether a release is ready.',
@@ -280,6 +312,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  itrush: 'https://itrush-game-web.vercel.app/',
   pulseops: "https://pulseops-observability-ten.vercel.app/",
   tripweave: 'https://tripweave-app-ai.vercel.app/',
   kitchain: 'https://kitchain-prod.vercel.app/courts',
@@ -289,6 +322,7 @@ const previewUrls: Readonly<Record<string, string>> = {
 };
 export function getPreviewUrl(project: Project): string | undefined {
   const approved = previewUrls[project.slug];
+  if (project.slug === 'itrush' && (project.liveUrl !== approved || project.previewUrl !== undefined)) return undefined;
   if(project.slug === 'sage' || project.slug === 'frameon') return project.deployment === 'local' && !project.liveUrl && project.embedding.state === 'configured' && project.previewUrl === approved ? approved : undefined;
   return project.deployment === 'deployed' && (project.embedding.state === 'verified' || project.slug === 'avenor' && project.embedding.state === 'configured') && approved === (project.previewUrl ?? project.liveUrl) ? approved : undefined;
 }
