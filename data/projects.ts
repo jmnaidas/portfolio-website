@@ -1,5 +1,13 @@
 export type ProgressState = 'Completed' | 'In progress' | 'Planned' | 'Deferred';
 export type FeatureState = 'Publicly accessible' | 'Implemented locally' | 'In development';
+export type Screenshot = {
+  src: string; width: number; height: number; title: string; caption: string; alt: string;
+  featured: boolean; orientation: 'portrait' | 'landscape'; layout: 'standard' | 'compact';
+};
+export type Showcase = {
+  name: string; disclosure: string; source: 'public interface' | 'synthetic demo' | 'desktop' | 'gameplay' | 'mixed';
+  shots: Screenshot[];
+};
 export type Project = {
   slug: string; title: string; category: string; tagline: string; description: string;
   overview: string; problem: string; status: string; statusDetail: string; liveUrl?: string; previewUrl?: string;
@@ -12,7 +20,7 @@ export type Project = {
   roadmap: { title: string; state: ProgressState; detail: string }[];
   ownership: string;
   repository: { visibility: 'private' | 'hidden' | 'public'; url?: string };
-  media?: { src: string; alt: string }[];
+  showcase?: Showcase;
 };
 
 export const projects: readonly Project[] = [
@@ -54,6 +62,18 @@ export const projects: readonly Project[] = [
       { title: 'Connected player journey', state: 'Planned', detail: 'Expand the catalog through permissioned retailer submissions and community measurements. Assess Reclub and official DUPR integrations, player profiles and clubs.' },
     ],
     ownership: 'My work spans the Angular experience, .NET application services, data modeling, and incremental product delivery. Repository history records this work without asserting exclusive authorship.',
+    showcase: {
+      name: 'Kitchain', source: 'public interface',
+      disclosure: 'Find a venue and set up a group session. These public screens show the steps before any player information is entered.',
+      shots: [
+        { src: '/showcase/kitchain/1.webp', width: 1360, height: 760, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'Court discovery', caption: 'Filter by city, setting, court count, amenities and price.', alt: 'Court search form with five filters beneath the venue header' },
+        { src: '/showcase/kitchain/play.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Organize open play', caption: 'Start a group session or join one with a shared code.', alt: 'Open Play entry points for hosts and players' },
+        { src: '/showcase/kitchain/session.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Choose how to rotate', caption: 'Run just the queue or include live scoring and match history.', alt: 'Session setup with queue and live scoring options' },
+      ],
+    },
     repository: { visibility: 'hidden' },
   },
   {
@@ -82,13 +102,13 @@ export const projects: readonly Project[] = [
       { title: 'Draft → issued invoice', detail: 'Editable line items, server totals, immutable finalization, and downloadable PDFs.', state: 'Implemented locally' },
       { title: 'Receivables and payments', detail: 'Manual external-payment records, partial balances, due dates, and aging.', state: 'Implemented locally' },
       { title: 'Delivery and reminders', detail: 'Audited delivery and manual reminders through a provider boundary; provider acceptance is not proof of inbox delivery.', state: 'Implemented locally' },
-      { title: 'Dashboard and read-only demo', detail: 'A publicly accessible synthetic workspace with currency-specific metrics. Mutation guards and expiring sessions are verified in the local implementation.', state: 'Publicly accessible' },
+      { title: 'Dashboard and read-only demo', detail: 'A synthetic workspace with currency-specific metrics. Mutation guards and expiring sessions are verified in the local implementation.', state: 'Implemented locally' },
     ],
-    milestone: { name: 'Phase 9C · Secure portfolio demo', state: 'Completed', detail: 'The latest local commit implements a read-only demo with tenant isolation, a dedicated Demo role, and layered mutation protection.', limitation: 'Public demo entry and its synthetic dashboard have been verified. Full production security acceptance and real-account workflows remain separate validation work.' },
+    milestone: { name: 'Phase 9C · Secure portfolio demo', state: 'Completed', detail: 'The latest local commit implements a read-only demo with tenant isolation, a dedicated Demo role, and layered mutation protection.', limitation: 'Public demo availability varies. Full production security acceptance and real-account workflows remain separate validation work.' },
     roadmap: [
       { title: 'Core billing workflows', state: 'Completed', detail: 'Clients, services, invoice issuance, manual payments, and dashboard projections.' },
       { title: 'Secure demo implementation', state: 'Completed', detail: 'Synthetic workspace and read-only session controls are implemented locally.' },
-      { title: 'Production demo acceptance', state: 'In progress', detail: 'Public entry and the synthetic dashboard work; broader configuration and workflow acceptance remain separate checks.' },
+      { title: 'Production demo acceptance', state: 'In progress', detail: 'Public session startup and broader workflow acceptance need further checks.' },
       { title: 'Beyond V1', state: 'Deferred', detail: 'Recurring billing, automated reminders, and customer portals remain outside the documented V1 scope.' },
     ],
     ownership: 'My contributions cover the billing domain, tenant-aware APIs, Angular workflows, PDF/email integration, and deployment hardening. This describes repository-backed work, not exclusive authorship.',
@@ -133,6 +153,20 @@ export const projects: readonly Project[] = [
       { title: 'Follow-ups and Telegram', state: 'Planned', detail: 'Bring follow-ups together and add optional Telegram notifications.' },
     ],
     ownership: 'I designed and implemented the application foundation, approval architecture, provider integration, deterministic briefings, secure deployment and evaluation tooling. Hosted demo acceptance is distinct from operational readiness.',
+    showcase: {
+      name: 'Avenor', source: 'synthetic demo',
+      disclosure: 'Read-only fictional workspace. Analysis and sends are simulated. Google accounts are disconnected.',
+      shots: [
+        { src: '/showcase/avenor/0.webp', width: 1360, height: 900, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'Executive overview', caption: 'See pending reviews, meetings and inbox priorities together.', alt: 'Northstar Studio overview with four daily indicators' },
+        { src: '/showcase/avenor/1.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Executive Inbox', caption: 'Check where the sample messages came from before reviewing them.', alt: 'Synthetic mailbox and synchronization history' },
+        { src: '/showcase/avenor/2.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Approval Center', caption: 'Inspect the decision queue without sending a message.', alt: 'Pending quarterly project update in the approval queue' },
+        { src: '/showcase/avenor/3.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Briefing schedule', caption: 'Review the schedule controls. Automatic delivery is disabled here.', alt: 'Morning and evening briefing settings with scheduling disabled' },
+      ],
+    },
     repository: { visibility: 'hidden' },
   },
   {
@@ -164,13 +198,30 @@ export const projects: readonly Project[] = [
     milestone:{name:'Private Windows preview',state:'Completed',detail:'The application has passed automated persistence, provider and desktop checks. On a small synthetic workload, all thirteen expected source references were retrieved.',limitation:'Independent multilingual quality, mixed-display behavior and the 300 MiB desktop memory objective remain open.'},
     roadmap:[{title:'Independent evaluation',state:'Planned',detail:'Assess correctness, grounding, fluency and resource use on representative workloads.'},{title:'Windows distribution',state:'In progress',detail:'Qualify installation, servicing and recovery on clean machines.'}],
     ownership:'I designed and implemented the local desktop architecture, document pipeline, retrieval boundaries, recovery workflow and deterministic portfolio tour.',
+    showcase: {
+      name: 'Sage', source: 'mixed',
+      disclosure: 'Windows desktop captures use synthetic notes. The cited answer uses a local model. Sage Mini and the browser tour show fixed replies.',
+      shots: [
+        { src: '/showcase/sage/answer.webp', width: 1180, height: 800, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'A grounded answer', caption: 'Sage answers a harvest question and cites the relevant passage.', alt: 'Local chat with a September harvest answer and document citation' },
+        { src: '/showcase/sage/library.webp', width: 1180, height: 800, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Knowledge library', caption: 'Group notes by collection and check indexing progress.', alt: 'Orchard collection with a ready text file' },
+        { src: '/showcase/sage/source.webp', width: 1180, height: 800, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Source inspection', caption: 'Follow a citation back to the version used in the answer.', alt: 'Source panel showing the cited line from Harvest.txt' },
+        { src: '/showcase/sage/topics.webp', width: 1180, height: 800, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Topic controls', caption: 'Keep related chats together and choose a collection separately.', alt: 'Light theme with Orchard and General topic controls' },
+        { src: '/showcase/sage/mini.webp', width: 408, height: 544, featured: false, orientation: 'portrait', layout: 'compact',
+          title: 'Sage Mini', caption: 'Ask a quick question in the compact window. This reply is simulated.', alt: 'Portrait chat window displaying a deterministic simulation notice' },
+        { src: '/showcase/sage/tour.webp', width: 440, height: 540, featured: false, orientation: 'portrait', layout: 'compact',
+          title: 'Sage Buddy', caption: 'Open a sample chat from the companion in the browser tour. The Windows version floats on the desktop.', alt: 'Sage Buddy launcher in the synthetic browser demo' },
+      ],
+    },
     repository:{visibility:'public',url:'https://github.com/jmnaidas/sage-chatbot'},
-    media:[{src:'/sage/answer.png',alt:'A cited answer from synthetic harvest notes'},{src:'/sage/library.png',alt:'Local Knowledge library'},{src:'/sage/topics.png',alt:'Light theme and topic controls'},{src:'/sage/mini.png',alt:'Sage Mini with a simulated conversation'},{src:'/sage/source.png',alt:'Opening the cited passage in the local desktop workspace'}],
   },
   {
     slug: 'frameon', title: 'FrameOn', category: 'Cinematic Intelligence',
     tagline: 'Your moments. Reimagined.',
-    description: 'Autonomous AI-powered video creation, photo enhancement and personalized media automation.',
+    description: 'Plan a short film and explore photo treatments with a controlled local media pipeline.',
     overview: 'FrameOn turns a brief and a collection of approved clips into a proposed edit. Review the sequence, ask for a shorter cut or pair it with an enhanced photo.',
     problem: 'Choosing shots, finding a rhythm and preparing several versions of the same story can take longer than capturing it.',
     status: 'Controlled Local Technical Preview',
@@ -205,6 +256,16 @@ export const projects: readonly Project[] = [
       { title: 'Remote automation', state: 'Deferred', detail: 'Qualify command authorization and recovery beyond the current simulation.' },
     ],
     ownership: 'I designed the local creative workflow, media pipeline, job recovery and permission boundaries, and evaluated the results on controlled samples.',
+    showcase: {
+      name: 'FrameOn', source: 'synthetic demo',
+      disclosure: 'An illustrated simulation of a creative brief. No media uploads, inference or rendering occur in this demo.',
+      shots: [
+        { src: '/showcase/frameon/0.webp', width: 1360, height: 1200, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'From brief to sequence', caption: 'Review a proposed 15-second film with three timed scenes.', alt: 'Illustrated sunset and scene list for Last light on the lake' },
+        { src: '/showcase/frameon/revision.webp', width: 988, height: 300, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Revision options', caption: 'Compare the proposed nine-second cut with the original and review a suggested photo adjustment. These are simulated edits.', alt: 'Expanded sample film, shorter revision and companion photo options' },
+      ],
+    },
     repository: { visibility: 'private' },
   },
   {
@@ -231,12 +292,26 @@ export const projects: readonly Project[] = [
       { title: 'Wallet', detail: 'Choose who shares a bill and check the yen totals.', state: 'Publicly accessible' },
       { title: 'Private collaboration', detail: 'Scoped updates, guest revocation and multi-currency settlements.', state: 'Implemented locally' },
     ],
-    milestone: { name: 'First technical preview', state: 'In progress', detail: 'The sample trip runs entirely in the browser.', limitation: 'Real trips and personal documents are excluded from the public demo.' },
+    milestone: { name: 'Private technical preview', state: 'Completed', detail: 'The local preview includes document review and an offline kit. The public sample runs entirely in the browser.', limitation: 'Real trips and personal documents are excluded from the public demo.' },
     roadmap: [
       { title: 'Travel intelligence', state: 'Planned', detail: 'Evaluate local model suggestions and document extraction on controlled samples.' },
       { title: 'Mobile access', state: 'Planned', detail: 'Verify secure phone access and offline data boundaries on physical devices.' },
     ],
     ownership: 'I built the trip permissions, expense allocation engine, collaborative interface and isolated demo.',
+    showcase: {
+      name: 'TripWeave', source: 'synthetic demo',
+      disclosure: 'Four fictional travelers plan three days in Kyoto. Changes stay in the browser.',
+      shots: [
+        { src: '/showcase/tripweave/0.webp', width: 1360, height: 900, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'A day in Kyoto', caption: 'Work through timed stops and meeting notes for each day.', alt: 'Day one itinerary beginning at Kiyomizu-dera' },
+        { src: '/showcase/tripweave/1.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Dinner poll', caption: 'Compare the group’s votes before settling on a meal.', alt: 'Three dinner choices with vote counts' },
+        { src: '/showcase/tripweave/2.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Shared expenses', caption: 'Select the diners and see how the extra yen is allocated.', alt: 'A 3,601 yen bill split between four travelers' },
+        { src: '/showcase/tripweave/3.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Today’s plan', caption: 'Check the next meeting point alongside the travel wallet.', alt: 'Today tab with the next stop and sample trip recap' },
+      ],
+    },
     repository: { visibility: 'private' },
   },
   {
@@ -269,6 +344,20 @@ export const projects: readonly Project[] = [
       { title: 'Mobile and accessibility', state: 'Planned', detail: 'Refine touch controls, text scaling and keyboard feedback.' },
     ],
     ownership: 'I designed the ticket workflows, built both game editions and tested campaign balance with automated player strategies.',
+    showcase: {
+      name: 'IT Rush', source: 'gameplay',
+      disclosure: 'Browser beta gameplay with fictional employees and support requests.',
+      shots: [
+        { src: '/showcase/itrush/1.webp', width: 1360, height: 900, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'First shift', caption: 'Read the first ticket and find the station that handles the issue.', alt: 'Locked-out intern waiting below the help desk stations' },
+        { src: '/showcase/itrush/0.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Start a campaign', caption: 'Choose a workplace or review upgrades before playing.', alt: 'Game menu with campaign and endless modes' },
+        { src: '/showcase/itrush/4.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Managing the queue', caption: 'Deliver a completed repair while a second request waits.', alt: 'Help desk technician with a ready repair and a PIN reset ticket' },
+        { src: '/showcase/itrush/workplace.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Workplace progression', caption: 'Compare the best score with the ticket goal and see which shifts remain locked.', alt: 'Small Office campaign with six shifts and a two-ticket opening goal' },
+      ],
+    },
     repository: { visibility: 'private' },
   },
   {
@@ -302,6 +391,20 @@ export const projects: readonly Project[] = [
       { title: 'Delivery evidence', state: 'Planned', detail: 'Connect workflow runs to individual releases.' },
     ],
     ownership: 'I built the monitoring logic, delivery journal, local API and isolated browser demonstration.',
+    showcase: {
+      name: 'PulseOps', source: 'synthetic demo',
+      disclosure: 'Synthetic, in-memory service data. The briefing illustrates a workflow without live telemetry or model inference.',
+      shots: [
+        { src: '/showcase/pulseops/0.webp', width: 1360, height: 900, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'Service overview', caption: 'Spot a degraded checkout service and its open incident.', alt: 'Orbit Pay dashboard with a latency spike and failed tests' },
+        { src: '/showcase/pulseops/1.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Latency and events', caption: 'Compare response times with host activity over a selected interval.', alt: 'Response time chart above a host snapshot' },
+        { src: '/showcase/pulseops/2.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Incident response', caption: 'Inspect a threshold breach and the available recovery simulation.', alt: 'Monitor panel with a degraded service and acknowledgment control' },
+        { src: '/showcase/pulseops/3.webp', width: 1360, height: 900, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Traffic analysis', caption: 'Compare click volume across the selected reporting period.', alt: 'Seven-day clicks chart with a rising trend' },
+      ],
+    },
     repository: { visibility: 'private' },
   },
 ];

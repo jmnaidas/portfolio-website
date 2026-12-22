@@ -24,6 +24,7 @@ const actions = load('../components/projects/project-modal.tsx', {
 const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
   '@/data/projects': data,
   './project-modal': actions,
+  './gallery': load('../components/projects/gallery.tsx'),
   'next/link': { __esModule: true, default: ({ children, href }) => require('react').createElement('a', { href }, children) },
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
@@ -35,7 +36,7 @@ test('public detail views keep deployment and repository boundaries', () => {
     const html = renderToStaticMarkup(ProjectDetail({ project }));
     assert.ok(html.includes(project.title));
     assert.equal(html.includes('github.com'), project.slug === 'sage');
-    assert.equal(html.includes('<img'), project.slug === 'sage');
+    assert.equal(html.includes('<img'), Boolean(project.showcase));
     assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
     else assert.ok(html.includes(project.slug === 'frameon' ? 'Interactive simulation' : 'Local development'));
@@ -151,4 +152,23 @@ test('IT Rush uses the exact game origin without form or popup privileges', () =
   const html = renderToStaticMarkup(React.createElement(LivePreview, { project:p }));
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin"') && html.includes(p.liveUrl));
   assert.doesNotMatch(html,/allow-popups|allow-forms|allow-top-navigation/);
+});
+
+test('private archive has no public assets or routes to the application', () => {
+  assert.equal(data.getProject('elemental-saga'), undefined);
+});
+
+test('showcase images exist and have one lead and accessible descriptions', () => {
+  for (const project of data.projects) {
+    if (project.liveUrl) assert.equal(new URL(project.liveUrl).protocol, 'https:');
+    const shots = project.showcase?.shots;
+    if (!shots) { assert.equal(project.slug, 'elio'); continue; }
+    assert.equal(shots.filter(s => s.featured).length, 1);
+    assert.ok(shots[0].featured && project.showcase.disclosure);
+    for (const shot of shots) {
+      assert.ok(shot.title && shot.caption && shot.alt && shot.width && shot.height);
+      assert.ok(shot.src.startsWith('/showcase/' + project.slug + '/'));
+      assert.equal(readFileSync('public' + shot.src).toString('ascii', 8, 12), 'WEBP');
+    }
+  }
 });
