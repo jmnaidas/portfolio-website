@@ -239,6 +239,39 @@ export const projects: readonly Project[] = [
     ownership: 'I built the trip permissions, expense allocation engine, collaborative interface and isolated demo.',
     repository: { visibility: 'private' },
   },
+  {
+    slug: 'pulseops', title: 'PulseOps', category: 'Engineering operations',
+    tagline: 'Every project. Every signal. One platform.',
+    description: 'Investigate a slow checkout, trace a failed job and decide whether a release is ready.',
+    overview: 'PulseOps is a unified engineering intelligence and operations platform. One project workspace connects service health to delivery evidence and engagement.',
+    problem: 'A passing build can hide an unresolved incident. Engineers need the checks, tasks and test history together before making a release decision.',
+    status: 'Interactive demo', statusDetail: 'First release candidate with a private local workspace and a resettable synthetic demo.',
+    liveUrl: 'https://pulseops-observability-ten.vercel.app/', deployment: 'deployed',
+    embedding: { state: 'verified', note: 'Fictional projects only. Changes reset on reload.' },
+    technologyGroups: [
+      { label: 'Browser', items: ['JavaScript', 'HTML', 'CSS', 'SVG'] },
+      { label: 'Local workspace', items: ['Node.js 24', 'SQLite'] },
+      { label: 'Verification', items: ['Playwright', 'Node test runner'] },
+    ],
+    architecture: [
+      { title: 'Two execution profiles', detail: 'The static demo runs in memory. The authenticated local server stores private records in SQLite and limits checks to approved endpoints.' },
+      { title: 'Shared intelligence', detail: 'Deterministic rules compare checks, blockers, test evidence and open tasks. Recommendations never approve deployments.' },
+    ],
+    features: [
+      { title: 'Observe', detail: 'Explore latency and correlated events.', state: 'Publicly accessible' },
+      { title: 'API Sentinel', detail: 'Acknowledge an incident and simulate recovery.', state: 'Publicly accessible' },
+      { title: 'LinkPulse', detail: 'Compare aggregate clicks across time windows without tracking visitors.', state: 'Publicly accessible' },
+      { title: 'DevTrack', detail: 'Update a milestone and review test evidence.', state: 'Publicly accessible' },
+      { title: 'Private workspace', detail: 'Persist projects and schedule approved HTTPS checks.', state: 'Implemented locally' },
+    ],
+    milestone: { name: 'First release candidate', state: 'In progress', detail: 'Four engineering workflows share one evidence-based briefing.', limitation: 'Public data and incidents are simulated.' },
+    roadmap: [
+      { title: 'Trace analysis', state: 'Planned', detail: 'Add span relationships and richer dependency timelines.' },
+      { title: 'Delivery evidence', state: 'Planned', detail: 'Connect workflow runs to individual releases.' },
+    ],
+    ownership: 'I built the monitoring logic, delivery journal, local API and isolated browser demonstration.',
+    repository: { visibility: 'private' },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -247,6 +280,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  pulseops: "https://pulseops-observability-ten.vercel.app/",
   tripweave: 'https://tripweave-app-ai.vercel.app/',
   kitchain: 'https://kitchain-prod.vercel.app/courts',
   avenor: '/avenor/demo',

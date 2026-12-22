@@ -5,6 +5,7 @@ import { getPreviewUrl, type Project } from '@/data/projects';
 export function LivePreview({ project, onReturn, expanded, onExpand }: {
   project: Project; onReturn: () => void; expanded: boolean; onExpand: () => void;
 }) {
+  const pulse = project.slug === "pulseops";
   const travel = project.slug === 'tripweave';
   const simulated = project.slug === 'frameon';
   const url = getPreviewUrl(project);
@@ -13,22 +14,23 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
   const [attempt, setAttempt] = useState(0);
   const back = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    back.current?.focus();
+    if (pulse && loaded) return;
+    if (!loaded) back.current?.focus();
     const timer = setTimeout(() => setDelayed(true), 15000);
     return () => clearTimeout(timer);
-  }, [attempt]);
+  }, [attempt, pulse, loaded]);
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
-    if (!travel && (project.slug !== 'sage' || url !== '/sage/index.html')) return;
+    if (!pulse && !travel && (project.slug !== 'sage' || url !== '/sage/index.html')) return;
     const escape = (event: MessageEvent) => {
       const element = frame.current;
-      if (!element || event.source !== element.contentWindow || event.origin !== (travel ? 'https://tripweave-app-ai.vercel.app' : 'null') ||
-          event.data !== (travel ? 'tripweave:escape' : 'sage-demo:escape') || document.activeElement !== element) return;
+      if (!element || event.source !== element.contentWindow || event.origin !== (pulse ? "https://pulseops-observability-ten.vercel.app" : travel ? 'https://tripweave-app-ai.vercel.app' : 'null') ||
+          event.data !== (pulse ? "pulseops:escape" : travel ? 'tripweave:escape' : 'sage-demo:escape') || document.activeElement !== element) return;
       onReturn();
     };
     window.addEventListener('message', escape);
     return () => window.removeEventListener('message', escape);
-  }, [project.slug, url, onReturn, travel]);
+  }, [project.slug, url, onReturn, travel, pulse]);
   if (!url) return null;
   return <section className="live-preview" aria-label={simulated ? 'FrameOn interactive simulation' : `${project.title} live preview`}>
     <div className="preview-controls">
@@ -39,12 +41,12 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
     </div>
     <div className="preview-notice" role="status">
       {!loaded && !delayed ? 'Loading application… ' : null}
-      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
+      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : pulse ? "Synthetic projects. Escape returns to details. " : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
       <span>{simulated ? 'Use Tab or Shift+Tab to reach preview controls.' : 'Use Open externally if needed. To leave the application with the keyboard, Tab to the preview controls.'}</span>
       {delayed && <button type="button" onClick={() => { setLoaded(false); setDelayed(false); setAttempt(value => value + 1); }}>Reload preview</button>}
     </div>
     <iframe ref={frame} key={attempt} src={url} title={simulated ? 'FrameOn interactive simulation' : `${project.title} interactive application`}
-      sandbox={travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
+      sandbox={pulse ? "allow-scripts allow-same-origin allow-forms" : travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
       allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'"
       onLoad={() => setLoaded(true)} onError={() => setDelayed(true)} />
   </section>;
