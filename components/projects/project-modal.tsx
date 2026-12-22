@@ -11,7 +11,7 @@ export function ProjectActions({ project }: { project: Project }) {
   const launch = useContext(PreviewContext);
   const url = getPreviewUrl(project);
   return <div className="project-actions">
-    <div>{url && launch && <button id={`preview-launch-${project.slug}`} className="button primary" type="button" onClick={launch}>{project.slug === 'sage' ? 'Launch interactive demo' : 'Launch live preview'} <span aria-hidden="true">↗</span></button>}
+    <div>{url && launch && <button id={`preview-launch-${project.slug}`} className="button primary" type="button" onClick={launch}>{project.slug === 'frameon' ? 'Launch interactive simulation' : project.slug === 'sage' ? 'Launch interactive demo' : 'Launch live preview'} <span aria-hidden="true">↗</span></button>}
       {project.liveUrl && <a className="button" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Open externally <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span></a>}
     </div><p className="project-note">{project.embedding.note}</p>
   </div>;
@@ -64,7 +64,7 @@ export function ProjectModal({ children, project, modal = true }: { children: Re
     <dialog ref={dialog} className={`project-dialog${preview ? ' project-dialog-preview' : ''}${expanded ? ' project-dialog-expanded' : ''}`}
       aria-labelledby={preview ? 'preview-title' : 'project-title'} onCancel={event => { event.preventDefault(); close(); }}>
       <div className="project-dialog-toolbar"><span>{preview ? 'INTERACTIVE PREVIEW' : 'INDEPENDENT WORK'}</span>
-        <button ref={closeButton} type="button" onClick={close} aria-label={preview ? 'Close live preview' : 'Close project details'}>Close <span aria-hidden="true">×</span></button>
+        <button ref={closeButton} type="button" onClick={close} aria-label={preview ? (project.slug === 'frameon' ? 'Close interactive simulation' : 'Close live preview') : 'Close project details'}>Close <span aria-hidden="true">×</span></button>
       </div>
       {modal && <div hidden={preview}>{children}</div>}
       {active && preview && <LivePreview project={project} onReturn={returnToDetails} expanded={expanded} onExpand={() => setExpanded(value => !value)} />}

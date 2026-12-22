@@ -167,6 +167,46 @@ export const projects: readonly Project[] = [
     repository:{visibility:'public',url:'https://github.com/jmnaidas/sage-chatbot'},
     media:[{src:'/sage/answer.png',alt:'A cited answer from synthetic harvest notes'},{src:'/sage/library.png',alt:'Local Knowledge library'},{src:'/sage/topics.png',alt:'Light theme and topic controls'},{src:'/sage/mini.png',alt:'Sage Mini with a simulated conversation'},{src:'/sage/source.png',alt:'Opening the cited passage in the local desktop workspace'}],
   },
+  {
+    slug: 'frameon', title: 'FrameOn', category: 'Cinematic Intelligence',
+    tagline: 'Your moments. Reimagined.',
+    description: 'Autonomous AI-powered video creation, photo enhancement and personalized media automation.',
+    overview: 'FrameOn turns a brief and a collection of approved clips into a proposed edit. Review the sequence, ask for a shorter cut or pair it with an enhanced photo.',
+    problem: 'Choosing shots, finding a rhythm and preparing several versions of the same story can take longer than capturing it.',
+    status: 'Controlled Local Technical Preview',
+    statusDetail: 'The desktop workflow runs locally on approved samples. The public interactive simulation illustrates a film proposal, a revision and a companion photo.',
+    deployment: 'local',
+    previewUrl: 'https://frameon-ai.vercel.app/',
+    embedding: { state: 'configured', note: 'Interactive simulation using illustrated scenes. No uploads, live inference or access to private media.' },
+    technologyGroups: [
+      { label: 'Application', items: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLite'] },
+      { label: 'Intelligence & media', items: ['Ollama', 'PyTorch', 'OpenCV', 'FFmpeg', 'NVIDIA NVENC'] },
+      { label: 'Integration', items: ['MCP', 'Google Drive API'] },
+    ],
+    architecture: [
+      { title: 'From brief to blueprint', detail: 'A local model proposes a direction. Timing and selection checks flag requests that need more footage.' },
+      { title: 'Rendering and recovery', detail: 'A worker claims jobs from SQLite, renders with FFmpeg and verifies outputs before delivery.' },
+    ],
+    features: [
+      { title: 'Video creation', detail: 'Plan a sequence, choose music or silence and revise the cut in plain language.', state: 'Implemented locally' },
+      { title: 'Photo enhancement', detail: 'Adjust exposure and white balance, reduce noise and enlarge images with 2× Lanczos interpolation.', state: 'Implemented locally' },
+      { title: 'Personalized workflows', detail: 'Reuse creative profiles, schedule jobs and follow progress through local notifications.', state: 'Implemented locally' },
+      { title: 'Controlled integrations', detail: 'Submit authorized jobs over local MCP and transfer selected test files through Google Drive.', state: 'Implemented locally' },
+    ],
+    milestone: {
+      name: 'Controlled Local Technical Preview', state: 'Completed',
+      detail: 'Validated sample workflows include video revisions, photo processing, scheduled jobs and recovery.',
+      limitation: 'Decoder isolation is incomplete. Personal media and live remote commands remain disabled. Cinematic quality, automatic person removal and reconstruction have yet to meet their acceptance thresholds.',
+    },
+    roadmap: [
+      { title: 'Security qualification', state: 'Planned', detail: 'Isolate remaining decoders and validate dependency updates before admitting selected personal media.' },
+      { title: 'Personal-media processing', state: 'Deferred', detail: 'Require explicit file authorization after security checks pass.' },
+      { title: 'Creative quality refinement', state: 'Planned', detail: 'Improve framing, pacing and continuity across mixed photographs and footage.' },
+      { title: 'Remote automation', state: 'Deferred', detail: 'Qualify command authorization and recovery beyond the current simulation.' },
+    ],
+    ownership: 'I designed the local creative workflow, media pipeline, job recovery and permission boundaries, and evaluated the results on controlled samples.',
+    repository: { visibility: 'private' },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -178,9 +218,10 @@ const previewUrls: Readonly<Record<string, string>> = {
   kitchain: 'https://kitchain-prod.vercel.app/courts',
   avenor: '/avenor/demo',
   sage: '/sage/index.html',
+  frameon: 'https://frameon-ai.vercel.app/',
 };
 export function getPreviewUrl(project: Project): string | undefined {
   const approved = previewUrls[project.slug];
-  if(project.slug === 'sage') return project.deployment === 'local' && !project.liveUrl && project.embedding.state === 'configured' && project.previewUrl === approved ? approved : undefined;
+  if(project.slug === 'sage' || project.slug === 'frameon') return project.deployment === 'local' && !project.liveUrl && project.embedding.state === 'configured' && project.previewUrl === approved ? approved : undefined;
   return project.deployment === 'deployed' && (project.embedding.state === 'verified' || project.slug === 'avenor' && project.embedding.state === 'configured') && approved === (project.previewUrl ?? project.liveUrl) ? approved : undefined;
 }

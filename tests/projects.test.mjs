@@ -28,7 +28,7 @@ const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 4);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 5);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
@@ -38,7 +38,7 @@ test('public detail views keep deployment and repository boundaries', () => {
     assert.equal(html.includes('<img'), project.slug === 'sage');
     assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
-    else assert.ok(html.includes('Local development'));
+    else assert.ok(html.includes(project.slug === 'frameon' ? 'Interactive simulation' : 'Local development'));
     assert.ok(html.includes('Implemented features'));
     assert.ok(html.includes('Technology stack'));
     assert.ok(html.includes('Roadmap'));
@@ -46,7 +46,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
@@ -116,4 +116,18 @@ test('Sage exposes only its separate synthetic tour',()=>{
   assert.equal(data.getPreviewUrl(project),'/sage/index.html');
   assert.equal(data.getPreviewUrl({...project,previewUrl:'/other'}),undefined);
   assert.equal(data.getPreviewUrl({...project,liveUrl:'https://invalid.example'}),undefined);
+});
+
+test('FrameOn embeds only the approved script-free simulation', () => {
+  const project = data.getProject('frameon');
+  const url = 'https://frameon-ai.vercel.app/';
+  assert.equal(data.getPreviewUrl(project), url);
+  assert.equal(data.getPreviewUrl({...project, previewUrl: url + '?redirect=1'}), undefined);
+  assert.equal(data.getPreviewUrl({...project, liveUrl: url}), undefined);
+  assert.equal(data.getPreviewUrl({...project, embedding: {state: 'blocked'}}), undefined);
+  const { LivePreview } = load('../components/projects/live-preview.tsx', { '@/data/projects': data });
+  const html = renderToStaticMarkup(React.createElement(LivePreview, { project }));
+  assert.ok(html.includes('sandbox=""') && html.includes('Interactive simulation'));
+  assert.ok(html.includes('referrerPolicy="no-referrer"') && html.includes(url));
+  assert.doesNotMatch(html, /allow-scripts|target="_blank"|Live application/);
 });
