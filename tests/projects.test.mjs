@@ -24,20 +24,22 @@ const actions = load('../components/projects/project-modal.tsx', {
 const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
   '@/data/projects': data,
   './project-modal': actions,
+  './gallery': load('../components/projects/gallery.tsx'),
   'next/link': { __esModule: true, default: ({ children, href }) => require('react').createElement('a', { href }, children) },
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 8);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 9);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
     const html = renderToStaticMarkup(ProjectDetail({ project }));
     assert.ok(html.includes(project.title));
     assert.equal(html.includes('github.com'), project.slug === 'sage');
-    assert.equal(html.includes('<img'), project.slug === 'sage');
+    assert.equal(html.includes('<img'), Boolean(project.showcase));
     assert.equal(html.includes('Open externally'), Boolean(project.liveUrl));
     if (project.liveUrl) assert.ok(html.includes(project.liveUrl));
+    else if (project.deployment === 'private') assert.ok(html.includes('Owner access only'));
     else assert.ok(html.includes(project.slug === 'frameon' ? 'Interactive simulation' : 'Local development'));
     assert.ok(html.includes('Implemented features'));
     assert.ok(html.includes('Technology stack'));
@@ -46,7 +48,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'elemental-saga', 'tripweave', 'itrush', 'pulseops']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
@@ -151,4 +153,27 @@ test('IT Rush uses the exact game origin without form or popup privileges', () =
   const html = renderToStaticMarkup(React.createElement(LivePreview, { project:p }));
   assert.ok(html.includes('sandbox="allow-scripts allow-same-origin"') && html.includes(p.liveUrl));
   assert.doesNotMatch(html,/allow-popups|allow-forms|allow-top-navigation/);
+});
+
+test('private archive has no public assets or routes to the application', () => {
+  const archive = data.getProject('elemental-saga');
+  assert.equal(archive.deployment, 'private');
+  assert.equal(data.getPreviewUrl(archive), undefined);
+  assert.equal(archive.showcase ?? archive.liveUrl ?? archive.previewUrl ?? archive.repository.url, undefined);
+  assert.doesNotMatch(JSON.stringify(archive), /https?:|@/);
+});
+
+test('showcase images exist and have one lead and accessible descriptions', () => {
+  for (const project of data.projects) {
+    if (project.liveUrl) assert.equal(new URL(project.liveUrl).protocol, 'https:');
+    const shots = project.showcase?.shots;
+    if (!shots) continue;
+    assert.equal(shots.filter(s => s.featured).length, 1);
+    assert.ok(shots[0].featured && project.showcase.disclosure);
+    for (const shot of shots) {
+      assert.ok(shot.title && shot.caption && shot.alt && shot.width && shot.height);
+      assert.ok(shot.src.startsWith('/showcase/' + project.slug + '/'));
+      assert.equal(readFileSync('public' + shot.src).toString('ascii', 8, 12), 'WEBP');
+    }
+  }
 });
