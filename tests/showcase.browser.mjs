@@ -41,6 +41,13 @@ async function check(width, colorScheme) {
         await view.getByText('Previous').click();
         await view.getByText(/^1 \//).waitFor();
       }
+      if (slug === 'sage') {
+        await page.keyboard.press('ArrowLeft');
+        await view.getByText(/^5 \//).waitFor();
+        const enlarged = await view.locator('img').boundingBox();
+        const compact = await dialog.locator('.compact img').boundingBox();
+        assert.ok(enlarged.width > compact.width, 'Mini should open larger');
+      }
       await page.keyboard.press('Escape');
       await view.waitFor({ state: 'hidden' });
       await page.waitForFunction(() => document.activeElement === document.querySelector('.shot-grid button'));

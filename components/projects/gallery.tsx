@@ -8,7 +8,8 @@ function Picture({ shot, full = false }: { shot: Screenshot; full?: boolean }) {
   const [failed, setFailed] = useState(false);
   if (failed) return <span>Screenshot unavailable</span>;
   return <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height}
-    sizes={full ? '100vw' : shot.featured ? '(max-width: 900px) 100vw, 900px' : '(max-width: 640px) 100vw, 440px'}
+    unoptimized={full} style={full ? { width: shot.width } : undefined}
+    sizes={full ? undefined : shot.featured ? '(max-width: 900px) 100vw, 900px' : '(max-width: 640px) 100vw, 440px'}
     onError={() => setFailed(true)} />;
 }
 
