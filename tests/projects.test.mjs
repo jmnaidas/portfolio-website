@@ -50,7 +50,7 @@ test('case study model has verified groups, bounded features, statuses and miles
   assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
-    for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
+    for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development', 'Private deployment'].includes(f.state));
     for (const group of p.technologyGroups) assert.ok(group.label && group.items.length > 0);
     for (const item of [p.milestone, ...p.roadmap]) assert.ok(['Completed', 'In progress', 'Planned', 'Deferred'].includes(item.state));
     assert.ok(p.milestone.limitation && p.ownership && p.architecture.length);
@@ -139,6 +139,11 @@ test('PulseOps allows only the synthetic deployment',()=>{
 });
 test('TripWeave only frames the isolated production demo', () => {
   const p = data.getProject('tripweave');
+  assert.equal(p.milestone.name, 'Remote and Offline Personal Technical Preview — v1.1');
+  assert.ok(p.features.some(f => f.state === 'Private deployment'));
+  assert.ok(p.technologyGroups.find(g => g.label === 'Local development only').items.includes('Hangfire'));
+  assert.equal(p.showcase.shots.length, 5);
+  assert.deepEqual(JSON.stringify(p).match(/https?:\/\/[^"]+/g), [p.liveUrl]);
   assert.equal(data.getPreviewUrl(p), 'https://tripweave-app-ai.vercel.app/');
   assert.equal(data.getPreviewUrl({...p, liveUrl:'https://example.org'}), undefined);
 });
