@@ -112,6 +112,22 @@ export const projects: readonly Project[] = [
       { title: 'Beyond V1', state: 'Deferred', detail: 'Recurring billing, automated reminders, and customer portals remain outside the documented V1 scope.' },
     ],
     ownership: 'My contributions cover the billing domain, tenant-aware APIs, Angular workflows, PDF/email integration, and deployment hardening. This describes repository-backed work, not exclusive authorship.',
+    showcase: {
+      name: 'Elio', source: 'synthetic demo',
+      disclosure: 'These screens come from a local, read-only Elio workspace. All clients, invoices and payments are fictional.',
+      shots: [
+        { src: '/showcase/elio/dashboard.webp', width: 1133, height: 824, featured: true, orientation: 'landscape', layout: 'standard',
+          title: 'Cash flow at a glance', caption: 'Compare outstanding and overdue balances with recent collections in one currency.', alt: 'Peso balances above a six-month collections chart and receivables aging breakdown' },
+        { src: '/showcase/elio/invoices.webp', width: 1133, height: 824, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'From draft to issue', caption: 'Filter invoices by client, currency or status to find drafts and finalized bills.', alt: 'Invoice register with two drafts and numbered invoices' },
+        { src: '/showcase/elio/clients.webp', width: 1133, height: 824, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Client directory', caption: 'Find a customer and check their billing currency and account status.', alt: 'Six fictional companies listed with sample email addresses and active status' },
+        { src: '/showcase/elio/receivables.webp', width: 1133, height: 824, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Payment tracking', caption: 'Compare the amount billed with payments received to see what remains overdue.', alt: 'Open invoices with unpaid and partially paid balances' },
+        { src: '/showcase/elio/services.webp', width: 1133, height: 824, featured: false, orientation: 'landscape', layout: 'standard',
+          title: 'Reusable services', caption: 'Keep default rates for recurring work together so they can be reused on invoices.', alt: 'Sample service catalog with six prices in Philippine pesos' },
+      ],
+    },
     repository: { visibility: 'hidden' },
   },
   {

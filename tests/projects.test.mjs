@@ -162,7 +162,7 @@ test('showcase images exist and have one lead and accessible descriptions', () =
   for (const project of data.projects) {
     if (project.liveUrl) assert.equal(new URL(project.liveUrl).protocol, 'https:');
     const shots = project.showcase?.shots;
-    if (!shots) { assert.equal(project.slug, 'elio'); continue; }
+    assert.ok(shots?.length, project.slug);
     assert.equal(shots.filter(s => s.featured).length, 1);
     assert.ok(shots[0].featured && project.showcase.disclosure);
     for (const shot of shots) {
