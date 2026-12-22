@@ -11,7 +11,7 @@ export function IndependentWork() {
     <div className="project-grid">{projects.map((project, index) =>
       <Reveal key={project.slug} delay={index * 0.06}>
         <Link id={`project-${project.slug}`} className="project-card" href={`/projects/${project.slug}`} scroll={false}>
-          <span className="project-index" aria-hidden="true">0{index + 1} /</span>
+          <span className="project-index" aria-hidden="true">0{project.slug === 'tripweave' ? 7 : index + 1} / {project.slug === 'tripweave' && <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22S4 14 4 10a8 8 0 1 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></svg>}</span>
           <span className="project-category">{project.category}</span>
           <h3>{project.title}</h3><p>{project.description}</p>
           <span className="project-status"><span className="status-dot" />{project.status}</span>

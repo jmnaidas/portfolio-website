@@ -207,6 +207,38 @@ export const projects: readonly Project[] = [
     ownership: 'I designed the local creative workflow, media pipeline, job recovery and permission boundaries, and evaluated the results on controlled samples.',
     repository: { visibility: 'private' },
   },
+  {
+    slug: 'tripweave', title: 'TripWeave', category: 'Collaborative travel',
+    tagline: 'Travel together. Plan intelligently.',
+    description: 'Plan a day in Kyoto, vote on dinner and split the bill with friends in a hands-on sample trip.',
+    overview: 'TripWeave brings the schedule, group decisions and shared expenses into one place. The public demo uses a fictional trip and resets on reload.',
+    problem: 'Families lose meeting details in chat threads and spend time reconciling bills across currencies. Guests need access without another account.',
+    status: 'Interactive demo', statusDetail: 'Static React demonstration with a separate private local application.',
+    liveUrl: 'https://tripweave-app-ai.vercel.app/', deployment: 'deployed',
+    embedding: { state: 'verified', note: 'Sample data only. No sign-in or private services.' },
+    technologyGroups: [
+      { label: 'Public demo', items: ['React', 'Vite'] },
+      { label: 'Local application', items: ['TypeScript', 'C#', 'ASP.NET Core', 'Entity Framework Core', 'PostgreSQL', 'SignalR', 'Hangfire', 'Python', 'FastAPI', 'OpenTelemetry'] },
+      { label: 'Planned infrastructure and model validation', items: ['Ollama', 'Docker', 'Terraform', 'AWS-compatible storage and messaging'] },
+    ],
+    architecture: [
+      { title: 'Two access paths', detail: 'Organizers manage trips. Guests redeem a single-use QR invitation for a revocable session restricted to one trip.' },
+      { title: 'A verifiable split', detail: 'The server stores an exchange rate with each expense and distributes leftover minor units in a stable order.' },
+    ],
+    features: [
+      { title: 'Day planner', detail: 'Explore three days and add optional stops.', state: 'Publicly accessible' },
+      { title: 'Group decisions', detail: 'Try a dinner poll with simulated travelers.', state: 'Publicly accessible' },
+      { title: 'Wallet', detail: 'Choose who shares a bill and check the yen totals.', state: 'Publicly accessible' },
+      { title: 'Private collaboration', detail: 'Scoped updates, guest revocation and multi-currency settlements.', state: 'Implemented locally' },
+    ],
+    milestone: { name: 'First technical preview', state: 'In progress', detail: 'The sample trip runs entirely in the browser.', limitation: 'Real trips and personal documents are excluded from the public demo.' },
+    roadmap: [
+      { title: 'Travel intelligence', state: 'Planned', detail: 'Evaluate local model suggestions and document extraction on controlled samples.' },
+      { title: 'Mobile access', state: 'Planned', detail: 'Verify secure phone access and offline data boundaries on physical devices.' },
+    ],
+    ownership: 'I built the trip permissions, expense allocation engine, collaborative interface and isolated demo.',
+    repository: { visibility: 'private' },
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -215,6 +247,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  tripweave: 'https://tripweave-app-ai.vercel.app/',
   kitchain: 'https://kitchain-prod.vercel.app/courts',
   avenor: '/avenor/demo',
   sage: '/sage/index.html',

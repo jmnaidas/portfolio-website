@@ -28,7 +28,7 @@ const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 5);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 6);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
@@ -46,7 +46,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development'].includes(f.state));
@@ -130,4 +130,9 @@ test('FrameOn embeds only the approved script-free simulation', () => {
   assert.ok(html.includes('sandbox=""') && html.includes('Interactive simulation'));
   assert.ok(html.includes('referrerPolicy="no-referrer"') && html.includes(url));
   assert.doesNotMatch(html, /allow-scripts|target="_blank"|Live application/);
+});
+test('TripWeave only frames the isolated production demo', () => {
+  const p = data.getProject('tripweave');
+  assert.equal(data.getPreviewUrl(p), 'https://tripweave-app-ai.vercel.app/');
+  assert.equal(data.getPreviewUrl({...p, liveUrl:'https://example.org'}), undefined);
 });
