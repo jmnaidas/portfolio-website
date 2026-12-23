@@ -47,7 +47,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops', 'spendly', 'cablechaos', 'crownchaos']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops', 'spendly', 'office-reset', 'crownchaos']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development', 'Private deployment'].includes(f.state));
@@ -178,8 +178,8 @@ test('showcase images exist and have one lead and accessible descriptions', () =
   }
 });
 
-test('Cable Chaos uses a dedicated game origin and scoped pointer lock', () => {
-  const game = data.getProject('cablechaos');
+test('Office Reset uses a dedicated game origin and scoped pointer lock', () => {
+  const game = data.getProject('office-reset');
   assert.equal(data.getPreviewUrl(game), 'https://cablechaos-game.vercel.app/');
   assert.equal(data.getPreviewUrl({...game,liveUrl:'https://example.org/'}), undefined);
   const { LivePreview } = load('../components/projects/live-preview.tsx', { '@/data/projects': data });

@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const config = {
+  async redirects() {
+    return [{ source: '/projects/cablechaos', destination: '/projects/office-reset', permanent: true }];
+  },
   async rewrites() {
     return [
       { source: '/avenor/api/:path*', destination: 'https://avenor-api-2xj8.onrender.com/api/:path*' },

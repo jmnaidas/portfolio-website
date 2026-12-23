@@ -628,15 +628,15 @@ export const projects: readonly Project[] = [
     }
   },
   {
-    "slug": "cablechaos",
-    "title": "Cable Chaos",
+    "slug": "office-reset",
+    "title": "Office Reset",
     "category": "Game development / Simulation",
-    "tagline": "From tangled to tranquil.",
-    "description": "Sort 5,000 misplaced IT assets in first person. Fill shelves, find matching equipment and upgrade how much you can carry.",
-    "overview": "The Great IT Cleanup starts in a corporate headquarters with eight departments. Take a cable off the floor, find its numbered rack and file it. As the receiving rows clear, the upper shelves fill and new skills make larger loads practical.",
-    "problem": "How can a short sorting session make a lasting, visible difference in a building full of equipment?",
-    "status": "v0.3 · Browser release",
-    "statusDetail": "One facility, 80 asset types and permanent skills. Mobile controls have browser emulation coverage. Physical phone testing is pending.",
+    "tagline": "From chaos to order.",
+    "description": "Clean stained desks, get computers online and turn a cluttered office into a working headquarters. Spend earned coins on tools and better gear.",
+    "overview": "Clean. Organize. Restore. Upgrade. Start with five bag slots, a cloth and a broom. Each of the 160 desks needs a chair, a clean surface and a full set of equipment before you can connect it. A single offline campaign spans eight departments and 6,000 tasks.",
+    "problem": "How can a few minutes of cleaning and sorting make a visible difference across a whole office?",
+    "status": "v0.4 · Personal release",
+    "statusDetail": "Workplace Restoration Simulator · Corporate Headquarters. Touch controls tested in browser emulation. Physical phone checks are pending.",
     "liveUrl": "https://cablechaos-game.vercel.app/",
     "deployment": "deployed",
     "embedding": {
@@ -677,12 +677,12 @@ export const projects: readonly Project[] = [
     ],
     "architecture": [
       {
-        "title": "5,000 identities, shared geometry",
-        "detail": "A deterministic layout assigns each item an ID. Nearby banks share meshes by asset type. Only nearby receiving rows participate in selection."
+        "title": "5,200 objects in one building",
+        "detail": "A seeded layout scatters supplies across desks and floors. Nearby items share geometry and distant objects leave the rendering list."
       },
       {
         "title": "Progress without duplicate rewards",
-        "detail": "A compact record of filed items determines rack occupancy, XP and department totals. Returning an item to the floor earns nothing."
+        "detail": "Completed activities determine coin earnings. Separate installation kits keep every workstation solvable even after all the spare parts are filed."
       },
       {
         "title": "Recovery between sessions",
@@ -691,18 +691,18 @@ export const projects: readonly Project[] = [
     ],
     "features": [
       {
-        "title": "First-person sorting",
-        "detail": "Look freely, sprint, pick up and place into matching racks.",
+        "title": "First-person restoration",
+        "detail": "Collect loose equipment, recycle rubbish and clean stains in passes.",
         "state": "Publicly accessible"
       },
       {
-        "title": "Visible inventory",
-        "detail": "Clear lower rows, fill upper shelves and track each department separately.",
+        "title": "Workstation setup",
+        "detail": "Return chairs, install four components and bring desks and rack consoles online.",
         "state": "Publicly accessible"
       },
       {
-        "title": "Permanent upgrades",
-        "detail": "Spend skill points on speed, capacity, scanner tools and batch handling.",
+        "title": "Upgrade Market",
+        "detail": "Spend earned coins on faster movement, a bigger bag and cleaning tools.",
         "state": "Publicly accessible"
       },
       {
@@ -714,7 +714,7 @@ export const projects: readonly Project[] = [
     "milestone": {
       "name": "Product evolution",
       "state": "Completed",
-      "detail": "The Great IT Cleanup brought the first-person controls and persistent inventory together in a full facility.",
+      "detail": "Office Reset brings together sorting, cleaning, furniture, equipment deployment and rack restoration in one persistent workplace.",
       "limitation": "One deterministic map. Hardware performance and installation still need real-device testing."
     },
     "roadmap": [
@@ -739,6 +739,11 @@ export const projects: readonly Project[] = [
         "state": "Completed"
       },
       {
+        "title": "Batch 05 · Office Reset",
+        "detail": "Rename Cable Chaos after playtesting revealed that orderly receiving rows left too little room for discovery. Scatter items, add workstation assembly and replace skill points with a coin market.",
+        "state": "Completed"
+      },
+      {
         "title": "Next · Device qualification",
         "detail": "Check comfort, sustained frame times and airplane-mode recovery on physical Android and iPhone devices.",
         "state": "Planned"
@@ -749,15 +754,15 @@ export const projects: readonly Project[] = [
       "visibility": "private"
     },
     "showcase": {
-      "name": "The Great IT Cleanup",
+      "name": "Office Reset · Corporate Headquarters",
       "source": "gameplay",
-      "disclosure": "Actual browser gameplay. The phone layout is emulated. The final two captures show historical versions.",
+      "disclosure": "Browser gameplay with an emulated touch layout. The final three images trace earlier releases of Cable Chaos.",
       "shots": [
         {
-          "src": "/showcase/cablechaos/entrance.webp",
-          "title": "Cable Storage",
-          "caption": "Start at A01 and find the loose CAT5e leads.",
-          "alt": "Cable Storage — Start at A01 and find the loose CAT5e leads.",
+          "src": "/showcase/office-reset/entrance.webp",
+          "title": "Production floor",
+          "caption": "A dirty desk and a displaced chair mark the first job.",
+          "alt": "Production floor — A dirty desk and a displaced chair mark the first job.",
           "featured": true,
           "orientation": "landscape",
           "layout": "standard",
@@ -765,10 +770,10 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/production.webp",
-          "title": "Production Floor",
-          "caption": "Orange signs mark the peripheral racks.",
-          "alt": "Production Floor — Orange signs mark the peripheral racks.",
+          "src": "/showcase/office-reset/five.webp",
+          "title": "Five at once",
+          "caption": "Carry several items before returning to a cabinet.",
+          "alt": "Five at once — Carry several items before returning to a cabinet.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -776,10 +781,10 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/held10.webp",
-          "title": "Carrying equipment",
-          "caption": "A selected peripheral moves with the player.",
-          "alt": "Carrying equipment — A selected peripheral moves with the player.",
+          "src": "/showcase/office-reset/wipe.webp",
+          "title": "Desktop cleaning",
+          "caption": "Use the cloth to clear stains in passes.",
+          "alt": "Desktop cleaning — Use the cloth to clear stains in passes.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -787,10 +792,10 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/server-aisle.webp",
-          "title": "Server Room",
-          "caption": "Track down fiber leads near the server cabinets.",
-          "alt": "Rows of servers and a purple fiber rack",
+          "src": "/showcase/office-reset/sweep.webp",
+          "title": "Floor care",
+          "caption": "Use the broom on the floor near the first desk.",
+          "alt": "Floor care — Use the broom on the floor near the first desk.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -798,10 +803,10 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/scanner.webp",
-          "title": "Asset scanner",
-          "caption": "Look for nearby stock after unlocking the scanner.",
-          "alt": "Asset scanner — Look for nearby stock after unlocking the scanner.",
+          "src": "/showcase/office-reset/install.webp",
+          "title": "Installation",
+          "caption": "Fit the equipment before connecting the workstation.",
+          "alt": "Installation — Fit the equipment before connecting the workstation.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -809,10 +814,10 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/skills.webp",
-          "title": "Field skills",
-          "caption": "Use earned points to carry more and walk faster.",
-          "alt": "Field skills — Use earned points to carry more and walk faster.",
+          "src": "/showcase/office-reset/online.webp",
+          "title": "Back online",
+          "caption": "A green display confirms that the workstation is ready.",
+          "alt": "Back online — A green display confirms that the workstation is ready.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -820,10 +825,32 @@ export const projects: readonly Project[] = [
           "height": 630
         },
         {
-          "src": "/showcase/cablechaos/mobile.webp",
-          "title": "Mobile controls",
-          "caption": "The landscape layout supports simultaneous movement and looking.",
-          "alt": "Mobile controls — The landscape layout supports simultaneous movement and looking.",
+          "src": "/showcase/office-reset/server.webp",
+          "title": "Server room",
+          "caption": "Rack consoles have their own installation bays.",
+          "alt": "Server room — Rack consoles have their own installation bays.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/office-reset/market.webp",
+          "title": "Upgrade Market",
+          "caption": "Spend coins from completed work on permanent upgrades.",
+          "alt": "Upgrade Market — Spend coins from completed work on permanent upgrades.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/office-reset/phone-held.webp",
+          "title": "Touch controls",
+          "caption": "The landscape layout keeps the bag and actions within reach.",
+          "alt": "Touch controls — The landscape layout keeps the bag and actions within reach.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard",
@@ -831,7 +858,7 @@ export const projects: readonly Project[] = [
           "height": 390
         },
         {
-          "src": "/showcase/cablechaos/prototype.webp",
+          "src": "/showcase/office-reset/archive-prototype.webp",
           "title": "Archive · Version 0.1",
           "caption": "The original guided cable workbench.",
           "alt": "Archive · Version 0.1 — The original guided cable workbench.",
@@ -842,7 +869,7 @@ export const projects: readonly Project[] = [
           "height": 720
         },
         {
-          "src": "/showcase/cablechaos/bedroom.webp",
+          "src": "/showcase/office-reset/archive-bedroom.webp",
           "title": "Archive · Version 0.2",
           "caption": "Golden hour explored first-person room restoration.",
           "alt": "Archive · Version 0.2 — Golden hour explored first-person room restoration.",
@@ -851,6 +878,17 @@ export const projects: readonly Project[] = [
           "layout": "standard",
           "width": 1000,
           "height": 600
+        },
+        {
+          "src": "/showcase/office-reset/archive-entrance.webp",
+          "title": "Archive · Version 0.3",
+          "caption": "Start at A01 and find the loose CAT5e leads.",
+          "alt": "Cable Storage — Start at A01 and find the loose CAT5e leads.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
         }
       ]
     }
@@ -1041,7 +1079,7 @@ export function getProject(slug: string): Project | undefined {
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
   crownchaos: 'https://crownchaos-game.vercel.app/',
-  cablechaos: 'https://cablechaos-game.vercel.app/',
+  'office-reset': 'https://cablechaos-game.vercel.app/',
   spendly: 'https://spendly-finance-iota.vercel.app/',
   itrush: 'https://itrush-game-web.vercel.app/',
   pulseops: "https://pulseops-observability-ten.vercel.app/",
