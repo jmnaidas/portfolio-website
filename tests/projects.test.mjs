@@ -29,7 +29,7 @@ const { ProjectDetail } = load('../components/projects/project-detail.tsx', {
 });
 test('project lookup rejects unknown slugs and URLs stay unique', () => {
   assert.equal(data.getProject('unknown'), undefined);
-  assert.equal(new Set(data.projects.map(p => p.slug)).size, 9);
+  assert.equal(new Set(data.projects.map(p => p.slug)).size, 10);
 });
 test('public detail views keep deployment and repository boundaries', () => {
   for (const project of data.projects) {
@@ -47,7 +47,7 @@ test('public detail views keep deployment and repository boundaries', () => {
   }
 });
 test('case study model has verified groups, bounded features, statuses and milestones', () => {
-  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops', 'spendly']);
+  assert.deepEqual(Array.from(data.projects, p => p.slug), ['kitchain', 'elio', 'avenor', 'sage', 'frameon', 'tripweave', 'itrush', 'pulseops', 'spendly', 'cablechaos']);
   for (const p of data.projects) {
     assert.ok(p.features.length >= 4 && p.features.length <= 6);
     for (const f of p.features) assert.ok(['Publicly accessible', 'Implemented locally', 'In development', 'Private deployment'].includes(f.state));
@@ -176,4 +176,13 @@ test('showcase images exist and have one lead and accessible descriptions', () =
       assert.equal(readFileSync('public' + shot.src).toString('ascii', 8, 12), 'WEBP');
     }
   }
+});
+
+test('Cable Chaos uses a dedicated game origin and scoped pointer lock', () => {
+  const game = data.getProject('cablechaos');
+  assert.equal(data.getPreviewUrl(game), 'https://cablechaos-game.vercel.app/');
+  assert.equal(data.getPreviewUrl({...game,liveUrl:'https://example.org/'}), undefined);
+  const { LivePreview } = load('../components/projects/live-preview.tsx', { '@/data/projects': data });
+  const html = renderToStaticMarkup(React.createElement(LivePreview, {project:game}));
+  assert.ok(html.includes('allow-pointer-lock') && !html.includes('allow-top-navigation'));
 });

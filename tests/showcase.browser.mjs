@@ -15,7 +15,7 @@ async function check(width, colorScheme) {
     [document.documentElement, ...document.querySelectorAll('dialog[open], .shot-view, .project-detail')].every(el => el.scrollWidth <= el.clientWidth + 1)), 'overflow ' + width + page.url());
   await page.goto(base + '/#independent');
   await page.waitForTimeout(650);
-  assert.equal(await page.locator('.project-card').count(), 9);
+  assert.equal(await page.locator('.project-card').count(), 10);
   assert.equal(await page.locator('.project-card img, .project-card picture, .project-card canvas, .project-card video').count(), 0);
   assert.ok(await page.locator('.project-card, .project-card *').evaluateAll(nodes =>
     nodes.every(node => ['', '::before', '::after'].every(pseudo => !getComputedStyle(node, pseudo).backgroundImage.includes('url(')))));

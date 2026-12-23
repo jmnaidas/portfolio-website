@@ -23,7 +23,7 @@ export function ProjectDetail({ project, modal = false }: { project: Project; mo
     <section className="project-extra"><p className="eyebrow">02 / PRODUCT CAPABILITIES</p><h2>Implemented features</h2><p className="project-note">{project.slug === 'tripweave' ? 'The public demo runs in the browser. Private features require authorized access.' : 'Local implementation is distinct from public availability.'}</p>
       <ul className="project-features">{project.features.map(item => <li key={item.title}><div><h3>{item.title}</h3><span className="project-state">{item.state}</span></div><p>{item.detail}</p></li>)}</ul>
     </section>
-    <section className="project-extra"><p className="eyebrow">03 / DEVELOPMENT JOURNEY</p><h2>{project.milestone.name}</h2><span className="project-state">{project.milestone.state} · {project.slug === 'tripweave' ? 'personal release' : 'local milestone'}</span><p>{project.milestone.detail}</p><p className="project-caveat">{project.milestone.limitation}</p>
+    <section className="project-extra"><p className="eyebrow">03 / DEVELOPMENT JOURNEY</p><h2>{project.milestone.name}</h2><span className="project-state">{project.milestone.state} · {project.slug === 'cablechaos' ? 'browser release' : project.slug === 'tripweave' ? 'personal release' : 'local milestone'}</span><p>{project.milestone.detail}</p><p className="project-caveat">{project.milestone.limitation}</p>
       <h3 className="project-roadmap-title">Roadmap</h3><ol className="project-roadmap">{project.roadmap.map(item => <li key={item.title}><span className="project-state">{item.state}</span><h3>{item.title}</h3><p>{item.detail}</p></li>)}</ol>
     </section>
     <section className="project-extra"><h2>Engineering contribution</h2><p>{project.ownership}</p></section>

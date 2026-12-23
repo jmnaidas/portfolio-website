@@ -614,6 +614,234 @@ export const projects: readonly Project[] = [
       ]
     }
   },
+  {
+    "slug": "cablechaos",
+    "title": "Cable Chaos",
+    "category": "Game development / Simulation",
+    "tagline": "From tangled to tranquil.",
+    "description": "Sort 5,000 misplaced IT assets in first person. Fill shelves, find matching equipment and upgrade how much you can carry.",
+    "overview": "The Great IT Cleanup starts in a corporate headquarters with eight departments. Take a cable off the floor, find its numbered rack and file it. As the receiving rows clear, the upper shelves fill and new skills make larger loads practical.",
+    "problem": "How can a short sorting session make a lasting, visible difference in a building full of equipment?",
+    "status": "v0.3 · Browser release",
+    "statusDetail": "One facility, 80 asset types and permanent skills. Mobile controls have browser emulation coverage. Physical phone testing is pending.",
+    "liveUrl": "https://cablechaos-game.vercel.app/",
+    "deployment": "deployed",
+    "embedding": {
+      "state": "verified",
+      "note": "Click inside to capture the mouse. Open separately for installation and offline saves. Embedded storage can be separate."
+    },
+    "technologyGroups": [
+      {
+        "label": "Simulation",
+        "items": [
+          "Three.js",
+          "TypeScript",
+          "Instanced meshes"
+        ]
+      },
+      {
+        "label": "Interface",
+        "items": [
+          "React",
+          "Vite"
+        ]
+      },
+      {
+        "label": "Offline",
+        "items": [
+          "IndexedDB",
+          "Service workers",
+          "Web App Manifest"
+        ]
+      },
+      {
+        "label": "Qualification",
+        "items": [
+          "Vitest",
+          "Playwright"
+        ]
+      }
+    ],
+    "architecture": [
+      {
+        "title": "5,000 identities, shared geometry",
+        "detail": "A deterministic layout assigns each item an ID. Nearby banks share meshes by asset type. Only nearby receiving rows participate in selection."
+      },
+      {
+        "title": "Progress without duplicate rewards",
+        "detail": "A compact record of filed items determines rack occupancy, XP and department totals. Returning an item to the floor earns nothing."
+      },
+      {
+        "title": "Recovery between sessions",
+        "detail": "IndexedDB keeps a previous checkpoint. The service worker verifies asset contents before reporting offline readiness."
+      }
+    ],
+    "features": [
+      {
+        "title": "First-person sorting",
+        "detail": "Look freely, sprint, pick up and place into matching racks.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Visible inventory",
+        "detail": "Clear lower rows, fill upper shelves and track each department separately.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Permanent upgrades",
+        "detail": "Spend skill points on speed, capacity, scanner tools and batch handling.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Offline sessions",
+        "detail": "Resume with the same carried IDs, export a backup or restore a previous checkpoint.",
+        "state": "Publicly accessible"
+      }
+    ],
+    "milestone": {
+      "name": "Product evolution",
+      "state": "Completed",
+      "detail": "The Great IT Cleanup brought the first-person controls and persistent inventory together in a full facility.",
+      "limitation": "One deterministic map. Hardware performance and installation still need real-device testing."
+    },
+    "roadmap": [
+      {
+        "title": "00 · Concept and technical planning",
+        "detail": "Define a hands-on cable organization game that can resume offline after short interruptions.",
+        "state": "Completed"
+      },
+      {
+        "title": "0.1 · Cable management prototype",
+        "detail": "Test guided routing, equipment activation and local saves at four miniature workbenches.",
+        "state": "Completed"
+      },
+      {
+        "title": "0.2 · Gameplay Reimagined",
+        "detail": "Move into a first-person bedroom with object placement, wiping and cable connections. Owner playtesting called for a longer challenge and quicker controls.",
+        "state": "Completed"
+      },
+      {
+        "title": "Batch 04 · The Great IT Cleanup",
+        "detail": "Replace the bedroom with eight connected departments, 5,000 sortable items and a skill tree.",
+        "state": "Completed"
+      },
+      {
+        "title": "Next · Device qualification",
+        "detail": "Check comfort, sustained frame times and airplane-mode recovery on physical Android and iPhone devices.",
+        "state": "Planned"
+      }
+    ],
+    "ownership": "Original facility, equipment models, interaction design, progression rules and offline recovery.",
+    "repository": {
+      "visibility": "private"
+    },
+    "showcase": {
+      "name": "The Great IT Cleanup",
+      "source": "gameplay",
+      "disclosure": "Actual browser gameplay. The phone layout is emulated. The final two captures show historical versions.",
+      "shots": [
+        {
+          "src": "/showcase/cablechaos/entrance.webp",
+          "title": "Cable Storage",
+          "caption": "Start at A01 and find the loose CAT5e leads.",
+          "alt": "Cable Storage — Start at A01 and find the loose CAT5e leads.",
+          "featured": true,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/production.webp",
+          "title": "Production Floor",
+          "caption": "Orange signs mark the peripheral racks.",
+          "alt": "Production Floor — Orange signs mark the peripheral racks.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/held10.webp",
+          "title": "Carrying equipment",
+          "caption": "A selected peripheral moves with the player.",
+          "alt": "Carrying equipment — A selected peripheral moves with the player.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/server-aisle.webp",
+          "title": "Server Room",
+          "caption": "Track down fiber leads near the server cabinets.",
+          "alt": "Rows of servers and a purple fiber rack",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/scanner.webp",
+          "title": "Asset scanner",
+          "caption": "Look for nearby stock after unlocking the scanner.",
+          "alt": "Asset scanner — Look for nearby stock after unlocking the scanner.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/skills.webp",
+          "title": "Field skills",
+          "caption": "Use earned points to carry more and walk faster.",
+          "alt": "Field skills — Use earned points to carry more and walk faster.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1100,
+          "height": 630
+        },
+        {
+          "src": "/showcase/cablechaos/mobile.webp",
+          "title": "Mobile controls",
+          "caption": "The landscape layout supports simultaneous movement and looking.",
+          "alt": "Mobile controls — The landscape layout supports simultaneous movement and looking.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 844,
+          "height": 390
+        },
+        {
+          "src": "/showcase/cablechaos/prototype.webp",
+          "title": "Archive · Version 0.1",
+          "caption": "The original guided cable workbench.",
+          "alt": "Archive · Version 0.1 — The original guided cable workbench.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1280,
+          "height": 720
+        },
+        {
+          "src": "/showcase/cablechaos/bedroom.webp",
+          "title": "Archive · Version 0.2",
+          "caption": "Golden hour explored first-person room restoration.",
+          "alt": "Archive · Version 0.2 — Golden hour explored first-person room restoration.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard",
+          "width": 1000,
+          "height": 600
+        }
+      ]
+    }
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -622,6 +850,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  cablechaos: 'https://cablechaos-game.vercel.app/',
   spendly: 'https://spendly-finance-iota.vercel.app/',
   itrush: 'https://itrush-game-web.vercel.app/',
   pulseops: "https://pulseops-observability-ten.vercel.app/",

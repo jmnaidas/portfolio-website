@@ -16,11 +16,11 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
   const [attempt, setAttempt] = useState(0);
   const back = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if ((game || pulse || spendly) && loaded) return;
+    if ((game || pulse || spendly || project.slug === 'cablechaos') && loaded) return;
     if (!loaded) back.current?.focus();
     const timer = setTimeout(() => setDelayed(true), 15000);
     return () => clearTimeout(timer);
-  }, [attempt, spendly, pulse, game, loaded]);
+  }, [attempt, spendly, pulse, game, loaded, project.slug]);
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
     if (!spendly && !game && !pulse && !travel && (project.slug !== 'sage' || url !== '/sage/index.html')) return;
@@ -43,12 +43,12 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
     </div>
     <div className="preview-notice" role="status">
       {!loaded && !delayed ? 'Loading application… ' : null}
-      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : spendly ? 'Fictional data. Escape returns to details. ' : game ? 'Choose a ticket, then select it again to deliver. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : pulse ? "Synthetic projects. Escape returns to details. " : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
-      <span>{game ? 'Esc pauses. Progress is local. Rotate for more space.' : simulated ? 'Use Tab or Shift+Tab to reach preview controls.' : 'Use Open externally if needed. To leave the application with the keyboard, Tab to the preview controls.'}</span>
+      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : spendly ? 'Fictional data. Escape returns to details. ' : project.slug === 'cablechaos' ? 'Click the game for mouse look. Open externally for offline play and separate saves.' : game ? 'Choose a ticket, then select it again to deliver. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : pulse ? "Synthetic projects. Escape returns to details. " : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
+      <span>{project.slug === 'cablechaos' ? ' Esc pauses. Tab opens skills.' : game ? 'Esc pauses. Progress is local. Rotate for more space.' : simulated ? 'Use Tab or Shift+Tab to reach preview controls.' : 'Use Open externally if needed. To leave the application with the keyboard, Tab to the preview controls.'}</span>
       {delayed && <button type="button" onClick={() => { setLoaded(false); setDelayed(false); setAttempt(value => value + 1); }}>Reload preview</button>}
     </div>
     <iframe loading={spendly ? 'lazy' : undefined} ref={frame} key={attempt} src={url} title={game ? 'Play IT Rush • helpdesk game' : simulated ? 'FrameOn interactive simulation' : `${project.title} interactive application`}
-      sandbox={spendly ? 'allow-scripts' : game ? 'allow-scripts allow-same-origin' : pulse ? "allow-scripts allow-same-origin allow-forms" : travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
+      sandbox={project.slug === 'cablechaos' ? 'allow-scripts allow-same-origin allow-pointer-lock' : spendly ? 'allow-scripts' : game ? 'allow-scripts allow-same-origin' : pulse ? "allow-scripts allow-same-origin allow-forms" : travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
       allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'"
       onLoad={() => setLoaded(true)} onError={() => setDelayed(true)} />
   </section>;
