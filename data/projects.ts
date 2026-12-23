@@ -428,6 +428,192 @@ export const projects: readonly Project[] = [
     },
     repository: { visibility: 'private' },
   },
+  {
+    "slug": "spendly",
+    "title": "Spendly",
+    "category": "Personal Financial Intelligence Platform",
+    "tagline": "Know your money. Own your decisions.",
+    "description": "Follow cash, card debt and savings across accounts. See how one purchase affects a budget and several billing cycles.",
+    "overview": "Spendly separates purchases, billing schedules and payments. Try a fictional household in the browser or explore the private prototype through synthetic screenshots.",
+    "problem": "Counting a card purchase and its repayment as expenses overstates monthly spending.",
+    "status": "Synthetic demo live",
+    "statusDetail": "The private prototype runs locally and remains separate from the public site.",
+    "liveUrl": "https://spendly-finance-iota.vercel.app/",
+    "deployment": "deployed",
+    "embedding": {
+      "state": "verified",
+      "note": "All data is fictional. Reload or reset to start again."
+    },
+    "technologyGroups": [
+      {
+        "label": "Interface",
+        "items": [
+          "React 19",
+          "TypeScript",
+          "Vite"
+        ]
+      },
+      {
+        "label": "Ledger",
+        "items": [
+          "ASP.NET Core 10",
+          "EF Core",
+          "PostgreSQL"
+        ]
+      },
+      {
+        "label": "Extraction and tests",
+        "items": [
+          "Python",
+          "FastAPI",
+          "Playwright",
+          "Docker"
+        ]
+      }
+    ],
+    "architecture": [
+      {
+        "title": "A balanced journal",
+        "detail": "Each currency balances independently. Reversals preserve the original transactions."
+      },
+      {
+        "title": "Two separate applications",
+        "detail": "The demo runs in the browser. The local ledger uses owner authentication, optional MFA and restricted database permissions."
+      },
+      {
+        "title": "Testing the edge cases",
+        "detail": "PostgreSQL tests cover simultaneous retries, leap-year installments and partial repayments across overlapping statements. Browser checks cover four screen widths."
+      }
+    ],
+    "features": [
+      {
+        "title": "Interactive household",
+        "detail": "Approve a sample fare, record a fictional repayment and reset the demo.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Card statements",
+        "detail": "Match partial repayments to issued statements and track principal separately.",
+        "state": "Implemented locally"
+      },
+      {
+        "title": "Spending limits",
+        "detail": "Compare net expenses with saved monthly budgets.",
+        "state": "Implemented locally"
+      },
+      {
+        "title": "Import review",
+        "detail": "Review synthetic CSV entries before posting.",
+        "state": "Implemented locally"
+      }
+    ],
+    "milestone": {
+      "name": "Private prototype",
+      "state": "In progress",
+      "detail": "Ledger, card facilities and statement allocation work locally.",
+      "limitation": "Synthetic testing only. Real financial data onboarding remains unqualified."
+    },
+    "roadmap": [
+      {
+        "title": "Statement processing",
+        "state": "In progress",
+        "detail": "Connect the PDF adapter to a recoverable review queue."
+      },
+      {
+        "title": "Recovery",
+        "state": "Planned",
+        "detail": "Verify recovery after loss of the Windows profile."
+      }
+    ],
+    "ownership": "I built the journal, statement review workflow, private application and public demo.",
+    "repository": {
+      "visibility": "private"
+    },
+    "showcase": {
+      "name": "Spendly",
+      "source": "mixed",
+      "disclosure": "All balances are synthetic. The public demo simulates a household. Private screens show the local prototype.",
+      "shots": [
+        {
+          "src": "/showcase/spendly/Overview-1366.webp",
+          "width": 1366,
+          "height": 900,
+          "title": "A month in review",
+          "caption": "Compare cash, savings and card debt for a fictional household.",
+          "alt": "A month in review. Compare cash, savings and card debt for a fictional household.",
+          "featured": true,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/spendly/private-1440.webp",
+          "width": 1440,
+          "height": 900,
+          "title": "The private ledger",
+          "caption": "A repayment reduces debt without increasing spending.",
+          "alt": "The private ledger. A repayment reduces debt without increasing spending.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/spendly/private-cards.webp",
+          "width": 1050,
+          "height": 1243,
+          "title": "One shared limit",
+          "caption": "The private prototype schedules principal across a leap-year February.",
+          "alt": "One shared limit. The private prototype schedules principal across a leap-year February.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        },
+        {
+          "src": "/showcase/spendly/Import-1366.webp",
+          "width": 1366,
+          "height": 900,
+          "title": "Review a discrepancy",
+          "caption": "The demo highlights a rail fare that needs approval.",
+          "alt": "Review a discrepancy. The demo highlights a rail fare that needs approval.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/spendly/Planning-1366.webp",
+          "width": 1366,
+          "height":  998,
+          "title": "A trip within the budget",
+          "caption": "The household reserves part of its savings for Baguio.",
+          "alt": "A trip within the budget. The household reserves part of its savings for Baguio.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/spendly/Insights-1366.webp",
+          "width": 1366,
+          "height": 900,
+          "title": "Understanding surplus",
+          "caption": "Compare income and net expenses in the demo.",
+          "alt": "Understanding surplus. Compare income and net expenses in the demo.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/spendly/private-390.webp",
+          "width": 390,
+          "height": 844,
+          "title": "Mobile ledger",
+          "caption": "The private app groups statement controls below the PHP summary.",
+          "alt": "Mobile ledger. The private app groups statement controls below the PHP summary.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        }
+      ]
+    }
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -436,6 +622,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  spendly: 'https://spendly-finance-iota.vercel.app/',
   itrush: 'https://itrush-game-web.vercel.app/',
   pulseops: "https://pulseops-observability-ten.vercel.app/",
   tripweave: 'https://tripweave-app-ai.vercel.app/',

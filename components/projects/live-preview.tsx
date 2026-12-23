@@ -5,6 +5,7 @@ import { getPreviewUrl, type Project } from '@/data/projects';
 export function LivePreview({ project, onReturn, expanded, onExpand }: {
   project: Project; onReturn: () => void; expanded: boolean; onExpand: () => void;
 }) {
+  const spendly = project.slug === 'spendly';
   const game = project.slug === 'itrush';
   const pulse = project.slug === "pulseops";
   const travel = project.slug === 'tripweave';
@@ -15,23 +16,23 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
   const [attempt, setAttempt] = useState(0);
   const back = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    if ((game || pulse) && loaded) return;
+    if ((game || pulse || spendly) && loaded) return;
     if (!loaded) back.current?.focus();
     const timer = setTimeout(() => setDelayed(true), 15000);
     return () => clearTimeout(timer);
-  }, [attempt, pulse, game, loaded]);
+  }, [attempt, spendly, pulse, game, loaded]);
   const frame = useRef<HTMLIFrameElement>(null);
   useEffect(() => {
-    if (!game && !pulse && !travel && (project.slug !== 'sage' || url !== '/sage/index.html')) return;
+    if (!spendly && !game && !pulse && !travel && (project.slug !== 'sage' || url !== '/sage/index.html')) return;
     const escape = (event: MessageEvent) => {
       const element = frame.current;
       if (!element || event.source !== element.contentWindow || event.origin !== (game ? "https://itrush-game-web.vercel.app" : pulse ? "https://pulseops-observability-ten.vercel.app" : travel ? 'https://tripweave-app-ai.vercel.app' : 'null') ||
-          event.data !== (game ? "itrush:escape" : pulse ? "pulseops:escape" : travel ? 'tripweave:escape' : 'sage-demo:escape') || document.activeElement !== element) return;
+          event.data !== (game ? "itrush:escape" : pulse ? "pulseops:escape" : travel ? 'tripweave:escape' : spendly ? 'spendly:escape' : 'sage-demo:escape') || document.activeElement !== element) return;
       onReturn();
     };
     window.addEventListener('message', escape);
     return () => window.removeEventListener('message', escape);
-  }, [project.slug, url, onReturn, travel, pulse, game]);
+  }, [project.slug, spendly, url, onReturn, travel, pulse, game]);
   if (!url) return null;
   return <section className={game ? 'live-preview rush-preview' : 'live-preview'} aria-label={simulated ? 'FrameOn interactive simulation' : `${project.title} live preview`}>
     <div className="preview-controls">
@@ -42,12 +43,12 @@ export function LivePreview({ project, onReturn, expanded, onExpand }: {
     </div>
     <div className="preview-notice" role="status">
       {!loaded && !delayed ? 'Loading application… ' : null}
-      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : game ? 'Choose a ticket, then select it again to deliver. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : pulse ? "Synthetic projects. Escape returns to details. " : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
+      {delayed ? 'Not displaying correctly? The application may be unavailable or blocked by your browser. ' : spendly ? 'Fictional data. Escape returns to details. ' : game ? 'Choose a ticket, then select it again to deliver. ' : simulated ? 'Illustrated sample. No live AI or uploads. ' : project.slug === 'sage' ? 'Sample data and scripted replies. ' : pulse ? "Synthetic projects. Escape returns to details. " : travel ? 'Fictional trip. Changes reset on reload. ' : 'You are browsing the live application. '}
       <span>{game ? 'Esc pauses. Progress is local. Rotate for more space.' : simulated ? 'Use Tab or Shift+Tab to reach preview controls.' : 'Use Open externally if needed. To leave the application with the keyboard, Tab to the preview controls.'}</span>
       {delayed && <button type="button" onClick={() => { setLoaded(false); setDelayed(false); setAttempt(value => value + 1); }}>Reload preview</button>}
     </div>
-    <iframe ref={frame} key={attempt} src={url} title={game ? 'Play IT Rush • helpdesk game' : simulated ? 'FrameOn interactive simulation' : `${project.title} interactive application`}
-      sandbox={game ? 'allow-scripts allow-same-origin' : pulse ? "allow-scripts allow-same-origin allow-forms" : travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
+    <iframe loading={spendly ? 'lazy' : undefined} ref={frame} key={attempt} src={url} title={game ? 'Play IT Rush • helpdesk game' : simulated ? 'FrameOn interactive simulation' : `${project.title} interactive application`}
+      sandbox={spendly ? 'allow-scripts' : game ? 'allow-scripts allow-same-origin' : pulse ? "allow-scripts allow-same-origin allow-forms" : travel ? 'allow-scripts allow-same-origin' : simulated ? '' : project.slug === 'sage' ? 'allow-scripts' : 'allow-scripts allow-same-origin allow-forms'} referrerPolicy="no-referrer"
       allow="camera 'none'; microphone 'none'; geolocation 'none'; payment 'none'; clipboard-read 'none'; clipboard-write 'none'"
       onLoad={() => setLoaded(true)} onError={() => setDelayed(true)} />
   </section>;
