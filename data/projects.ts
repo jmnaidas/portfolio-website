@@ -898,8 +898,8 @@ export const projects: readonly Project[] = [
     "title": "Crown Chaos",
     "category": "Game development / Mobile web",
     "tagline": "One crown. Everyone wants it.",
-    "description": "Dodge rivals and steal the crown in two mobile arenas. Play offline against bots or race to hold the crown for 30 seconds.",
-    "overview": "Pick a character and chase the crown across a castle courtyard or slippery ice. Drag on the left to move and tap Steal or Dash. Keyboard players can use WASD, Space and Shift.",
+    "description": "Steal the crown across five arenas with twelve powers and six ways to play. Challenge bots offline or invite friends to a private match with a QR code.",
+    "overview": "Royal Mayhem brings twelve powers to the chase. Blink through a portal, dodge moving pillars or defend a teammate. Drag to steer and tap to steal, dash or use a stored power. On a keyboard use WASD, Space, Shift and E.",
     "problem": "Give families short games they can play together while waiting, with solo practice when disconnected.",
     "status": "Playable · Private multiplayer",
     "statusDetail": "Play solo in this preview or open the game separately for private online matches. Creating a room requires a host key. Guests need only the invitation.",
@@ -946,7 +946,7 @@ export const projects: readonly Project[] = [
       },
       {
         "title": "Offline preparation",
-        "detail": "A service worker checks cached assets. IndexedDB keeps preferences and results on the device."
+        "detail": "A service worker checks cached assets. Local browser storage keeps controls, results and the cosmetic collection."
       },
       {
         "title": "Room authority",
@@ -960,13 +960,18 @@ export const projects: readonly Project[] = [
         "state": "Publicly accessible"
       },
       {
-        "title": "Two ways to win",
-        "detail": "Play for time or reach 30 seconds of possession first.",
+        "title": "Six modes",
+        "detail": "Chase one crown or two, race to a target, survive the ring, face chaos events or score for a team.",
         "state": "Publicly accessible"
       },
       {
         "title": "Solo matches",
         "detail": "Choose up to seven bots and three difficulty levels.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Royal Collection",
+        "detail": "Earn coins and twelve achievements on this device. Unlock new looks for your next round.",
         "state": "Publicly accessible"
       },
       {
@@ -981,10 +986,10 @@ export const projects: readonly Project[] = [
       }
     ],
     "milestone": {
-      "name": "Family playtest",
+      "name": "Royal Mayhem family playtest",
       "state": "In progress",
       "detail": "Production browser tests completed an online match with three clients, a guest refresh and a rematch.",
-      "limitation": "Physical Android and iPhone testing is pending. Browser-only offline multiplayer remains experimental."
+      "limitation": "Physical phone testing is pending. Offline multiplayer between phones is unavailable."
     },
     "roadmap": [
       {
@@ -1009,63 +1014,129 @@ export const projects: readonly Project[] = [
       "shots": [
         {
           "src": "/showcase/crownchaos/court.webp",
-          "width": 844,
-          "height": 390,
+          "width": 900,
+          "height": 480,
           "title": "Royal Courtyard",
-          "caption": "Steal the crown and steer around pits.",
-          "alt": "Royal Courtyard — Steal the crown and steer around pits.",
+          "caption": "Track the crown on the minimap.",
+          "alt": "Royal Courtyard — Track the crown on the minimap.",
           "featured": true,
           "orientation": "landscape",
           "layout": "standard"
         },
         {
-          "src": "/showcase/crownchaos/ice.webp",
-          "width": 844,
-          "height": 390,
-          "title": "Slippery Kingdom",
-          "caption": "Carry momentum through the middle of the ice.",
-          "alt": "Slippery Kingdom — Carry momentum through the middle of the ice.",
+          "src": "/showcase/crownchaos/blink.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Blink",
+          "caption": "Jump ahead and cross the courtyard through a portal.",
+          "alt": "Blink — Jump ahead and cross the courtyard through a portal.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard"
         },
         {
-          "src": "/showcase/crownchaos/menu.webp",
+          "src": "/showcase/crownchaos/ice.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Slippery Kingdom",
+          "caption": "Slide across the ice in Golden Crown.",
+          "alt": "Slippery Kingdom — Slide across the ice in Golden Crown.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/ruins.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Enchanted Ruins",
+          "caption": "Chase two crowns in Double Trouble.",
+          "alt": "Enchanted Ruins — Chase two crowns in Double Trouble.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/inferno.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Inferno Fortress",
+          "caption": "Dodge hazards in Chaos Mode.",
+          "alt": "Inferno Fortress — Dodge hazards in Chaos Mode.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/sky.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Skybound Kingdom",
+          "caption": "Share points in Team Kingdoms.",
+          "alt": "Skybound Kingdom — Share points in Team Kingdoms.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/survival.webp",
+          "width": 900,
+          "height": 480,
+          "title": "Royal Survival",
+          "caption": "Stay inside the shrinking ring.",
+          "alt": "Royal Survival — Stay inside the shrinking ring.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/home.webp",
           "width": 390,
-          "height": 844,
-          "title": "Offline Ready",
-          "caption": "The menu confirms local assets are available.",
-          "alt": "Offline Ready — The menu confirms local assets are available.",
+          "height": 850,
+          "title": "Royal Mayhem",
+          "caption": "Choose offline solo or a private room.",
+          "alt": "Royal Mayhem — Choose offline solo or a private room.",
           "featured": false,
           "orientation": "portrait",
           "layout": "compact"
         },
         {
           "src": "/showcase/crownchaos/setup.webp",
-          "width": 390,
-          "height": 844,
+          "width": 900,
+          "height": 960,
           "title": "Choose a contender",
-          "caption": "Select a character and configure a solo round.",
-          "alt": "Choose a contender — Select a character and configure a solo round.",
+          "caption": "Configure a solo round.",
+          "alt": "Choose a contender — Configure a solo round.",
           "featured": false,
           "orientation": "portrait",
           "layout": "compact"
         },
         {
           "src": "/showcase/crownchaos/results.webp",
-          "width": 844,
-          "height": 390,
+          "width": 900,
+          "height": 663,
           "title": "Round results",
-          "caption": "Compare possession times and match awards.",
-          "alt": "Round results — Compare possession times and match awards.",
+          "caption": "Compare scores and collect Royal Coins.",
+          "alt": "Round results — Compare scores and collect Royal Coins.",
           "featured": false,
           "orientation": "landscape",
           "layout": "standard"
         },
         {
+          "src": "/showcase/crownchaos/collection.webp",
+          "width": 390,
+          "height": 1660,
+          "title": "Royal Collection",
+          "caption": "Spend earned coins on cosmetic unlocks.",
+          "alt": "Royal Collection — Spend earned coins on cosmetic unlocks.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        },
+        {
           "src": "/showcase/crownchaos/lobby.webp",
           "width": 844,
-          "height": 1039,
+          "height": 1255,
           "title": "Local lobby",
           "caption": "Guests ready up before the host starts a round.",
           "alt": "Local lobby — Guests ready up before the host starts a round.",
