@@ -850,8 +850,8 @@ export const projects: readonly Project[] = [
     "description": "Dodge rivals and steal the crown in two mobile arenas. Play offline against bots or race to hold the crown for 30 seconds.",
     "overview": "Pick a character and chase the crown across a castle courtyard or slippery ice. Drag on the left to move and tap Steal or Dash. Keyboard players can use WASD, Space and Shift.",
     "problem": "Give families short games they can play together while waiting, with solo practice when disconnected.",
-    "status": "Playable · Offline solo",
-    "statusDetail": "Public solo game with local bot matches. Private room hosting is experimental and requires a separate host.",
+    "status": "Playable · Private multiplayer",
+    "statusDetail": "Play solo in this preview or open the game separately for private online matches. Creating a room requires a host key. Guests need only the invitation.",
     "deployment": "deployed",
     "embedding": {
       "state": "verified",
@@ -871,6 +871,8 @@ export const projects: readonly Project[] = [
         "label": "Connectivity",
         "items": [
           "WebSocket",
+          "Cloudflare Workers",
+          "Durable Objects",
           "Node.js",
           "Service worker"
         ]
@@ -889,7 +891,7 @@ export const projects: readonly Project[] = [
     "architecture": [
       {
         "title": "Shared rules",
-        "detail": "The browser runs solo matches. A local server owns multiplayer scores."
+        "detail": "The same simulation runs in the browser for solo play, on Cloudflare for private online rooms and on Node.js for optional desktop LAN play."
       },
       {
         "title": "Offline preparation",
@@ -897,7 +899,7 @@ export const projects: readonly Project[] = [
       },
       {
         "title": "Room authority",
-        "detail": "The local server validates actions and publishes snapshots. Reconnection uses a rotating session key."
+        "detail": "A Durable Object validates actions and publishes snapshots over WSS. Reconnection rotates the session key."
       }
     ],
     "features": [
@@ -917,16 +919,21 @@ export const projects: readonly Project[] = [
         "state": "Publicly accessible"
       },
       {
-        "title": "Private rooms",
-        "detail": "Invite friends by QR and play another round together.",
+        "title": "Private online rooms",
+        "detail": "Use an invitation QR or code. Return after a disconnect and rematch in the same room.",
+        "state": "Private deployment"
+      },
+      {
+        "title": "Desktop LAN",
+        "detail": "A separate Node host serves games on a trusted local network.",
         "state": "Implemented locally"
       }
     ],
     "milestone": {
       "name": "Family playtest",
       "state": "In progress",
-      "detail": "Core play and desktop room tests complete.",
-      "limitation": "Android hosting and physical phone tests remain open."
+      "detail": "Production browser tests completed an online match with three clients, a guest refresh and a rematch.",
+      "limitation": "Physical Android and iPhone testing is pending. Browser-only offline multiplayer remains experimental."
     },
     "roadmap": [
       {
@@ -935,9 +942,9 @@ export const projects: readonly Project[] = [
         "detail": "Test on Android and iPhone with mobile data off."
       },
       {
-        "title": "Android host",
-        "state": "Planned",
-        "detail": "Bundle the arena and private room server for family games without an internet connection."
+        "title": "Peer connections",
+        "state": "In progress",
+        "detail": "Test local WebRTC signaling without a relay on real phones and isolated hotspots."
       }
     ],
     "ownership": "John Marie Naidas",
@@ -1007,7 +1014,7 @@ export const projects: readonly Project[] = [
         {
           "src": "/showcase/crownchaos/lobby.webp",
           "width": 844,
-          "height": 1027,
+          "height": 1039,
           "title": "Local lobby",
           "caption": "Guests ready up before the host starts a round.",
           "alt": "Local lobby — Guests ready up before the host starts a round.",
