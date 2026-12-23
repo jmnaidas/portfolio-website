@@ -842,6 +842,183 @@ export const projects: readonly Project[] = [
       ]
     }
   },
+  {
+    "slug": "crownchaos",
+    "title": "Crown Chaos",
+    "category": "Game development / Mobile web",
+    "tagline": "One crown. Everyone wants it.",
+    "description": "Dodge rivals and steal the crown in two mobile arenas. Play offline against bots or race to hold the crown for 30 seconds.",
+    "overview": "Pick a character and chase the crown across a castle courtyard or slippery ice. Drag on the left to move and tap Steal or Dash. Keyboard players can use WASD, Space and Shift.",
+    "problem": "Give families short games they can play together while waiting, with solo practice when disconnected.",
+    "status": "Playable · Offline solo",
+    "statusDetail": "Public solo game with local bot matches. Private room hosting is experimental and requires a separate host.",
+    "deployment": "deployed",
+    "embedding": {
+      "state": "verified",
+      "note": "Play solo here. Open externally to install and prepare offline play."
+    },
+    "technologyGroups": [
+      {
+        "label": "Game",
+        "items": [
+          "Phaser",
+          "React",
+          "TypeScript",
+          "Vite"
+        ]
+      },
+      {
+        "label": "Connectivity",
+        "items": [
+          "WebSocket",
+          "Node.js",
+          "Service worker"
+        ]
+      },
+      {
+        "label": "Delivery & testing",
+        "items": [
+          "IndexedDB",
+          "PWA",
+          "Vercel",
+          "Node test runner",
+          "Playwright"
+        ]
+      }
+    ],
+    "architecture": [
+      {
+        "title": "Shared rules",
+        "detail": "The browser runs solo matches. A local server owns multiplayer scores."
+      },
+      {
+        "title": "Offline preparation",
+        "detail": "A service worker checks cached assets. IndexedDB keeps preferences and results on the device."
+      },
+      {
+        "title": "Room authority",
+        "detail": "The local server validates actions and publishes snapshots. Reconnection uses a rotating session key."
+      }
+    ],
+    "features": [
+      {
+        "title": "Offline play",
+        "detail": "Open externally and wait for Offline Ready before testing airplane mode.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Two ways to win",
+        "detail": "Play for time or reach 30 seconds of possession first.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Solo matches",
+        "detail": "Choose up to seven bots and three difficulty levels.",
+        "state": "Publicly accessible"
+      },
+      {
+        "title": "Private rooms",
+        "detail": "Invite friends by QR and play another round together.",
+        "state": "Implemented locally"
+      }
+    ],
+    "milestone": {
+      "name": "Family playtest",
+      "state": "In progress",
+      "detail": "Core play and desktop room tests complete.",
+      "limitation": "Android hosting and physical phone tests remain open."
+    },
+    "roadmap": [
+      {
+        "title": "Mixed devices",
+        "state": "Planned",
+        "detail": "Test on Android and iPhone with mobile data off."
+      },
+      {
+        "title": "Android host",
+        "state": "Planned",
+        "detail": "Bundle the arena and private room server for family games without an internet connection."
+      }
+    ],
+    "ownership": "John Marie Naidas",
+    "repository": {
+      "visibility": "private"
+    },
+    "showcase": {
+      "name": "Crown Chaos",
+      "source": "gameplay",
+      "disclosure": "Browser captures of the public solo game and a local test lobby. Invitation details are masked.",
+      "shots": [
+        {
+          "src": "/showcase/crownchaos/court.webp",
+          "width": 844,
+          "height": 390,
+          "title": "Royal Courtyard",
+          "caption": "Steal the crown and steer around pits.",
+          "alt": "Royal Courtyard — Steal the crown and steer around pits.",
+          "featured": true,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/ice.webp",
+          "width": 844,
+          "height": 390,
+          "title": "Slippery Kingdom",
+          "caption": "Carry momentum through the middle of the ice.",
+          "alt": "Slippery Kingdom — Carry momentum through the middle of the ice.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/menu.webp",
+          "width": 390,
+          "height": 844,
+          "title": "Offline Ready",
+          "caption": "The menu confirms local assets are available.",
+          "alt": "Offline Ready — The menu confirms local assets are available.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        },
+        {
+          "src": "/showcase/crownchaos/setup.webp",
+          "width": 390,
+          "height": 844,
+          "title": "Choose a contender",
+          "caption": "Select a character and configure a solo round.",
+          "alt": "Choose a contender — Select a character and configure a solo round.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        },
+        {
+          "src": "/showcase/crownchaos/results.webp",
+          "width": 844,
+          "height": 390,
+          "title": "Round results",
+          "caption": "Compare possession times and match awards.",
+          "alt": "Round results — Compare possession times and match awards.",
+          "featured": false,
+          "orientation": "landscape",
+          "layout": "standard"
+        },
+        {
+          "src": "/showcase/crownchaos/lobby.webp",
+          "width": 844,
+          "height": 1027,
+          "title": "Local lobby",
+          "caption": "Guests ready up before the host starts a round.",
+          "alt": "Local lobby — Guests ready up before the host starts a round.",
+          "featured": false,
+          "orientation": "portrait",
+          "layout": "compact"
+        }
+      ]
+    },
+    "liveUrl": "https://crownchaos-game.vercel.app/"
+  },
 ];
 
 export function getProject(slug: string): Project | undefined {
@@ -850,6 +1027,7 @@ export function getProject(slug: string): Project | undefined {
 
 // Exact allowlist: never accept iframe URLs from query strings or user input.
 const previewUrls: Readonly<Record<string, string>> = {
+  crownchaos: 'https://crownchaos-game.vercel.app/',
   cablechaos: 'https://cablechaos-game.vercel.app/',
   spendly: 'https://spendly-finance-iota.vercel.app/',
   itrush: 'https://itrush-game-web.vercel.app/',
